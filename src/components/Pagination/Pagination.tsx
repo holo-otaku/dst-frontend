@@ -1,5 +1,3 @@
-import { Pagination } from "react-bootstrap";
-
 export interface PaginationProps {
   currentPage: number;
   availablePages: Array<number | "...">;
@@ -10,6 +8,10 @@ export interface PaginationProps {
   last: () => void;
 }
 
+const item =
+  "-ml-px flex min-w-9 items-center justify-center border border-gray-300 px-3 py-1.5 first:ml-0 first:rounded-l-md last:rounded-r-md dark:border-gray-600";
+const button = `${item} text-primary hover:bg-gray-100 dark:hover:bg-gray-700`;
+
 const MyPagination = ({
   currentPage,
   availablePages,
@@ -19,27 +21,68 @@ const MyPagination = ({
   next,
   last,
 }: PaginationProps) => (
-  <Pagination>
-    <Pagination.First onClick={first} />
-    <Pagination.Prev onClick={previous} />
-    {availablePages.map((page, index) => {
-      if (page === "...") {
-        return <Pagination.Ellipsis key={index} />;
-      }
-
-      return (
-        <Pagination.Item
-          key={index}
-          active={page === currentPage}
-          onClick={() => goto(page)}
+  <nav aria-label="pagination" className="flex justify-center">
+    <ul className="mb-4 flex">
+      <li className="contents">
+        <button
+          type="button"
+          className={button}
+          onClick={first}
+          aria-label="First"
         >
-          {page}
-        </Pagination.Item>
-      );
-    })}
-    <Pagination.Next onClick={next} />
-    <Pagination.Last onClick={last} />
-  </Pagination>
+          «
+        </button>
+      </li>
+      <li className="contents">
+        <button
+          type="button"
+          className={button}
+          onClick={previous}
+          aria-label="Previous"
+        >
+          ‹
+        </button>
+      </li>
+      {availablePages.map((page, index) => (
+        <li key={index} className="contents">
+          {page === "..." ? (
+            <span className={`${item} text-gray-500`}>…</span>
+          ) : page === currentPage ? (
+            <span
+              aria-current="page"
+              className={`${item} border-primary bg-primary relative z-10 text-white`}
+            >
+              {page}
+            </span>
+          ) : (
+            <button type="button" className={button} onClick={() => goto(page)}>
+              {page}
+            </button>
+          )}
+        </li>
+      ))}
+      <li className="contents">
+        <button
+          type="button"
+          className={button}
+          onClick={next}
+          aria-label="Next"
+        >
+          ›
+        </button>
+      </li>
+      <li className="contents">
+        <button
+          type="button"
+          className={button}
+          onClick={last}
+          aria-label="Last"
+        >
+          »
+        </button>
+      </li>
+    </ul>
+  </nav>
 );
 
 export { MyPagination as Pagination };

@@ -1,14 +1,6 @@
-import {
-  Container,
-  Nav,
-  Navbar,
-  NavDropdown,
-  OverlayTrigger,
-  Tooltip,
-} from "react-bootstrap";
 import { Link } from "react-router-dom";
-import { FaMoon, FaSun } from "react-icons/fa";
-import { useContext } from "react";
+import { FaBars, FaMoon, FaSun } from "react-icons/fa";
+import { useContext, useEffect, useRef, useState } from "react";
 import { AuthContext, ColorModeContext } from "../../context";
 import { MdLogout } from "react-icons/md";
 
@@ -28,75 +20,39 @@ const NavTree: NavTreeItem[] = [
     title: "人員",
     permission: "user.read",
     children: [
-      {
-        title: "查詢",
-        path: "/accounts",
-        permission: "user.read",
-      },
-      {
-        title: "新增",
-        path: "/accounts/create",
-        permission: "user.create",
-      },
+      { title: "查詢", path: "/accounts", permission: "user.read" },
+      { title: "新增", path: "/accounts/create", permission: "user.create" },
     ],
   },
   {
     title: "角色",
     permission: "role.read",
     children: [
-      {
-        title: "查詢",
-        path: "/roles",
-        permission: "role.read",
-      },
-      {
-        title: "新增",
-        path: "/roles/create",
-        permission: "role.create",
-      },
+      { title: "查詢", path: "/roles", permission: "role.read" },
+      { title: "新增", path: "/roles/create", permission: "role.create" },
     ],
   },
   {
     title: "系列",
     permission: "series.read",
     children: [
-      {
-        title: "查詢",
-        path: "/series",
-        permission: "series.read",
-      },
-      {
-        title: "新增",
-        path: "/series/create",
-        permission: "series.create",
-      },
+      { title: "查詢", path: "/series", permission: "series.read" },
+      { title: "新增", path: "/series/create", permission: "series.create" },
     ],
   },
   {
     title: "產品",
     permission: "product.read",
     children: [
-      {
-        title: "查詢",
-        path: "/products",
-        permission: "product.read",
-      },
-      {
-        title: "新增",
-        path: "/products/create",
-        permission: "product.create",
-      },
+      { title: "查詢", path: "/products", permission: "product.read" },
+      { title: "新增", path: "/products/create", permission: "product.create" },
     ],
   },
   {
     title: "匯出",
     permission: "export.read",
     children: [
-      {
-        title: "Action",
-        path: "#action/3.1",
-        permission: "export.read",
-      },
+      { title: "Action", path: "#action/3.1", permission: "export.read" },
     ],
   },
   {
@@ -107,67 +63,131 @@ const NavTree: NavTreeItem[] = [
   },
 ];
 
+const linkClass =
+  "block rounded-md px-3 py-2 text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white";
+
 const MyNavbar: React.FC = () => {
   const { colorMode, toggleColorMode } = useContext(ColorModeContext);
   const { logout, getPayload } = useContext(AuthContext);
   const { permissions = [] } = getPayload();
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+
+  // 點選單外面或按 Esc 關閉下拉選單
+  useEffect(() => {
+    if (!openMenu) return;
+    const onClick = (e: MouseEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setOpenMenu(null);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpenMenu(null);
+    document.addEventListener("click", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [openMenu]);
+
+  const close = () => {
+    setOpenMenu(null);
+    setExpanded(false);
+  };
 
   return (
-    <Navbar collapseOnSelect expand="lg" bg="body-tertiary" fixed="top">
-      <Container fluid>
-        <Navbar.Brand as={Link} to="/">
+    <nav
+      ref={navRef}
+      className="fixed inset-x-0 top-0 z-30 border-b border-gray-200 bg-gray-50 dark:border-gray-700 dark:bg-gray-800"
+    >
+      <div className="flex min-h-(--app-navbar-height) flex-wrap items-center px-3">
+        <Link to="/" className="mr-4 text-xl font-medium" onClick={close}>
           DST
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="responsive-navbar-nav" />
-        <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="me-auto">
-            {NavTree.map(
-              (navItem, index) =>
-                permissions.includes(navItem.permission) &&
-                (navItem.children.length > 0 ? (
-                  <NavDropdown
-                    title={navItem.title}
-                    id="collasible-nav-dropdown"
-                    key={index}
-                  >
-                    {navItem.children.map(
-                      (child, idx) =>
-                        permissions.includes(child.permission) && (
-                          <NavDropdown.Item as={Link} to={child.path} key={idx}>
-                            {child.title}
-                          </NavDropdown.Item>
+        </Link>
+        <button
+          type="button"
+          className="ml-auto rounded-md border border-gray-300 p-2 lg:hidden dark:border-gray-600"
+          aria-label="切換選單"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((v) => !v)}
+        >
+          <FaBars />
+        </button>
+        <div
+          className={`${expanded ? "flex" : "hidden"} w-full flex-col pb-2 lg:flex lg:w-auto lg:flex-1 lg:flex-row lg:items-center lg:pb-0`}
+        >
+          <ul className="flex flex-col lg:mr-auto lg:flex-row">
+            {NavTree.filter((item) =>
+              permissions.includes(item.permission)
+            ).map((navItem) => (
+              <li key={navItem.title} className="relative">
+                {navItem.children.length > 0 ? (
+                  <>
+                    <button
+                      type="button"
+                      className={`${linkClass} after:ml-1 after:content-['▾']`}
+                      aria-expanded={openMenu === navItem.title}
+                      onClick={() =>
+                        setOpenMenu((m) =>
+                          m === navItem.title ? null : navItem.title
                         )
+                      }
+                    >
+                      {navItem.title}
+                    </button>
+                    {openMenu === navItem.title && (
+                      <ul className="z-40 min-w-40 rounded-md border border-gray-200 bg-white py-1 shadow-lg lg:absolute lg:left-0 lg:mt-1 dark:border-gray-700 dark:bg-gray-800">
+                        {navItem.children
+                          .filter((child) =>
+                            permissions.includes(child.permission)
+                          )
+                          .map((child) => (
+                            <li key={child.path}>
+                              <Link
+                                to={child.path}
+                                onClick={close}
+                                className="block px-4 py-1.5 hover:bg-gray-100 dark:hover:bg-gray-700"
+                              >
+                                {child.title}
+                              </Link>
+                            </li>
+                          ))}
+                      </ul>
                     )}
-                  </NavDropdown>
+                  </>
                 ) : (
-                  <Nav.Link as={Link} to={navItem.path!} key={index}>
+                  <Link
+                    to={navItem.path!}
+                    className={linkClass}
+                    onClick={close}
+                  >
                     {navItem.title}
-                  </Nav.Link>
-                ))
-            )}
-          </Nav>
-          <Nav>
-            <Nav.Link
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center">
+            <button
+              type="button"
+              className={`${linkClass} mx-2`}
               onClick={toggleColorMode}
-              className="mx-2"
               aria-label="切換深色模式"
             >
               {colorMode === "light" ? <FaMoon /> : <FaSun />}
-            </Nav.Link>
-          </Nav>
-          <Nav>
-            <OverlayTrigger
-              placement="bottom"
-              overlay={<Tooltip>登出</Tooltip>}
+            </button>
+            <button
+              type="button"
+              className={linkClass}
+              onClick={() => logout()}
+              aria-label="登出"
+              title="登出"
             >
-              <Nav.Link onClick={() => logout()} aria-label="登出">
-                <MdLogout />
-              </Nav.Link>
-            </OverlayTrigger>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+              <MdLogout />
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
   );
 };
 

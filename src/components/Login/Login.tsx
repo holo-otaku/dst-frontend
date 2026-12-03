@@ -1,4 +1,4 @@
-import { Container, Form, Button } from "react-bootstrap";
+import { Button, Input } from "../ui";
 import useAxios from "axios-hooks";
 import { useContext, useRef, useEffect } from "react";
 import { AuthContext } from "../../context";
@@ -78,31 +78,31 @@ const Login = () => {
   const pageLoading = loading;
 
   return (
-    <Container
-      fluid
-      className="d-flex flex-column align-items-center justify-content-center"
-      style={{ minHeight: "100vh" }}
-    >
-      <h1>DST System</h1>
+    <div className="-mt-(--app-navbar-height) flex min-h-screen flex-col items-center justify-center px-3">
+      <h1 className="mb-2 text-4xl font-medium">DST System</h1>
       <Backdrop show={pageLoading}>
         <DotLoader color="#36d7b7" />
       </Backdrop>
-      <Form>
-        <Form.Group className="mb-3" controlId="formUsername">
-          <Form.Label>使用者名稱</Form.Label>
-          <Form.Control type="text" ref={usernameRef} />
-        </Form.Group>
-
-        <Form.Group className="mb-3" controlId="formPassword">
-          <Form.Label>密碼</Form.Label>
-          <Form.Control type="password" ref={passwordRef} />
-        </Form.Group>
-
-        <Button variant="primary" type="submit" onClick={handleLogin}>
-          登入
-        </Button>
-      </Form>
-    </Container>
+      <form className="flex flex-col gap-3">
+        <div>
+          <label htmlFor="formUsername" className="mb-2 block">
+            使用者名稱
+          </label>
+          <Input id="formUsername" type="text" ref={usernameRef} />
+        </div>
+        <div>
+          <label htmlFor="formPassword" className="mb-2 block">
+            密碼
+          </label>
+          <Input id="formPassword" type="password" ref={passwordRef} />
+        </div>
+        <div>
+          <Button type="submit" onClick={handleLogin}>
+            登入
+          </Button>
+        </div>
+      </form>
+    </div>
   );
 };
 
