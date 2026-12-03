@@ -1,4 +1,4 @@
-import { Row, Col, Form, Button } from "react-bootstrap";
+import { Button, Input } from "../ui";
 import { useNavigate } from "react-router-dom";
 
 export const Controls = () => {
@@ -9,15 +9,15 @@ export const Controls = () => {
   };
 
   return (
-    <Row className="gx-4">
-      <Col xs={6} md={4}>
-        <Form.Control type="text" placeholder="輸入查詢內容" />
-      </Col>
-      <Col xs={6} md={4} className="d-flex">
+    <div className="flex gap-4">
+      <div className="w-1/2 md:w-1/3">
+        <Input type="text" placeholder="輸入查詢內容" />
+      </div>
+      <div className="flex">
         <Button variant="primary" className="mx-1" onClick={handleSearch}>
           查詢
         </Button>
-      </Col>
-    </Row>
+      </div>
+    </div>
   );
 };

@@ -5,7 +5,6 @@ import useAxios from "axios-hooks";
 import Backdrop from "../Backdrop/Backdrop";
 import RingLoader from "react-spinners/RingLoader";
 import { SeriesResponse } from "./Interfaces";
-import { Stack } from "react-bootstrap";
 import { Pagination } from "../Pagination";
 import { usePaginate } from "../../hooks";
 import { get } from "lodash";
@@ -56,13 +55,13 @@ export const Management = () => {
   const pageLoading = loading || deleteLoading;
 
   return (
-    <Stack gap={2}>
+    <div className="flex flex-col gap-2">
       <Backdrop show={pageLoading}>
         <RingLoader color="#36d7b7" />
       </Backdrop>
       <Controls />
       {data && <SeriesTable data={data.data} handleDelete={handleDelete} />}
-      <Stack direction="horizontal" className="justify-content-center">
+      <div>
         <Pagination
           {...{
             currentPage,
@@ -70,7 +69,7 @@ export const Management = () => {
             ...PaginateAction,
           }}
         />
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 };
