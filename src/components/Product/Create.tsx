@@ -1,4 +1,4 @@
-import { Alert, Button, Col, Form, Modal, Row, Stack } from "react-bootstrap";
+import { Button, Select, Modal, Alert } from "../ui";
 import FormTable from "./FormTable";
 import { SeriesDetailResponse, SeriesResponse } from "../Series/Interfaces";
 import useAxios from "axios-hooks";
@@ -112,55 +112,55 @@ export const Create = () => {
     seriesLoading || createProductLoading || seriesDetailLoading;
 
   return (
-    <Stack>
+    <div className="flex flex-col">
       <Backdrop show={pageLoading}>
         <RingLoader color="#36d7b7" />
       </Backdrop>
-      <Modal show={saveSuccess} centered>
-        <Modal.Header>
-          <Modal.Title>新增成功</Modal.Title>
-        </Modal.Header>
-        <Modal.Body>產品已成功新增，是否前往編輯頁面？</Modal.Body>
-        <Modal.Footer>
-          <Button
-            variant="primary"
-            onClick={() => {
-              if (newProductId) {
-                navigate(`/products/${newProductId}/edit`);
-              } else {
-                navigate("/products");
-              }
-            }}
-          >
-            前往編輯
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => {
-              setSaveSuccess(false);
-              navigate(`/products?seriesId=${selectedSeries}`);
-            }}
-          >
-            返回列表
-          </Button>
-        </Modal.Footer>
+      <Modal
+        show={saveSuccess}
+        title="新增成功"
+        footer={
+          <>
+            <Button
+              variant="primary"
+              onClick={() => {
+                if (newProductId) {
+                  navigate(`/products/${newProductId}/edit`);
+                } else {
+                  navigate("/products");
+                }
+              }}
+            >
+              前往編輯
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setSaveSuccess(false);
+                navigate(`/products?seriesId=${selectedSeries}`);
+              }}
+            >
+              返回列表
+            </Button>
+          </>
+        }
+      >
+        產品已成功新增，是否前往編輯頁面？
       </Modal>
-      <Row className="mb-2">
-        <Col>
-          <Form.Select aria-label="系列" onChange={(e) => handleSelect(e)}>
-            {[
-              <option key={0} value={0}>
-                請選擇系列
-              </option>,
-              ...series.map((series) => (
-                <option key={series.id} value={series.id}>
-                  {series.name}
-                </option>
-              )),
-            ]}
-          </Form.Select>
-        </Col>
-      </Row>
+      <div className="mb-2">
+        <Select aria-label="系列" onChange={(e) => handleSelect(e)}>
+          {[
+            <option key={0} value={0}>
+              請選擇系列
+            </option>,
+            ...series.map((series) => (
+              <option key={series.id} value={series.id}>
+                {series.name}
+              </option>
+            )),
+          ]}
+        </Select>
+      </div>
       {fields ? (
         <FormTable
           attributes={attributes}
@@ -169,30 +169,27 @@ export const Create = () => {
           seriesDetail={seriesDetailResponse?.data}
         />
       ) : (
-        <Alert variant="info">請選擇要將此產品新增到的系列</Alert>
+        <Alert>請選擇要將此產品新增到的系列</Alert>
       )}
-      <Row className="g-1 justify-content-end">
-        <Col xs="auto">
-          <Button
-            variant="primary"
-            onClick={handleSubmit}
-            disabled={pageLoading || saveSuccess}
-          >
-            新增
-          </Button>
-        </Col>
-        <Col xs="auto">
-          <Button
-            variant="secondary"
-            onClick={() => {
-              navigate("/products");
-            }}
-            disabled={pageLoading}
-          >
-            取消
-          </Button>
-        </Col>
-      </Row>
-    </Stack>
+      <div className="mt-2 flex justify-end gap-1">
+        <Button
+          variant="primary"
+          onClick={handleSubmit}
+          disabled={pageLoading || saveSuccess}
+        >
+          新增
+        </Button>
+
+        <Button
+          variant="secondary"
+          onClick={() => {
+            navigate("/products");
+          }}
+          disabled={pageLoading}
+        >
+          取消
+        </Button>
+      </div>
+    </div>
   );
 };

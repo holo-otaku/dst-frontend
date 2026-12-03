@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { get } from "lodash";
-import { InputGroup, Form } from "react-bootstrap";
+import { Input, Select, InputGroup } from "../../ui";
 import { IFilterProps } from "./types";
 import { ProductSearchPayloadOperation } from "../Interface";
 import { useFieldAutoComplete } from "../../../hooks";
@@ -74,10 +74,9 @@ export const NumberFilter = ({
   const dataListId = `list-${id}`;
 
   return (
-    <InputGroup>
-      <InputGroup.Text>{title}</InputGroup.Text>
+    <InputGroup label={title}>
       {ProductSearchPayloadOperation.RANGE === operator && (
-        <Form.Control
+        <Input
           aria-label={`${title} 最小值`}
           value={
             operator === ProductSearchPayloadOperation.RANGE ? range.min : value
@@ -91,8 +90,9 @@ export const NumberFilter = ({
           list={dataListId}
         />
       )}
-      <Form.Select
+      <Select
         aria-label={`${title} 條件`}
+        className="w-auto! flex-none"
         onChange={handleOperatorChange}
         value={operator}
       >
@@ -100,8 +100,8 @@ export const NumberFilter = ({
         <option value={ProductSearchPayloadOperation.GREATER}>{">="}</option>
         <option value={ProductSearchPayloadOperation.LESS}>{"<="}</option>
         <option value={ProductSearchPayloadOperation.RANGE}>{"~"}</option>
-      </Form.Select>
-      <Form.Control
+      </Select>
+      <Input
         aria-label={title}
         value={
           operator === ProductSearchPayloadOperation.RANGE ? range.max : value

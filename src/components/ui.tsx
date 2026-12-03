@@ -56,7 +56,7 @@ export const Button = ({
   />
 );
 
-const controlClass = (invalid?: boolean, className?: string) =>
+export const controlClass = (invalid?: boolean, className?: string) =>
   cx(
     "block w-full min-w-0 rounded-md border bg-white px-3 py-1.5 text-gray-900",
     "dark:bg-gray-800 dark:text-gray-100",

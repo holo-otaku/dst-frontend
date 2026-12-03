@@ -1,5 +1,5 @@
 import { get } from "lodash";
-import { InputGroup, Form } from "react-bootstrap";
+import { Input, Select, InputGroup } from "../../ui";
 import { IFilterProps } from "./types";
 import { ProductSearchPayloadOperation } from "../Interface";
 
@@ -29,20 +29,20 @@ export const DatetimeFilter = ({
   };
 
   return (
-    <InputGroup>
-      <InputGroup.Text>{title}</InputGroup.Text>
-      <Form.Select
+    <InputGroup label={title}>
+      <Select
         aria-label={`${title} 條件`}
+        className="w-auto! flex-none"
         value={operator}
         onChange={handleOperatorChange}
       >
         <option value={ProductSearchPayloadOperation.EQUAL}>=</option>
         <option value={ProductSearchPayloadOperation.GREATER}>{">="}</option>
         <option value={ProductSearchPayloadOperation.LESS}>{"<="}</option>
-      </Form.Select>
-      <Form.Control
+      </Select>
+      <Input
         aria-label={title}
-        className="w-50"
+        className="flex-1"
         type="date"
         value={value}
         onChange={handleValueChange}

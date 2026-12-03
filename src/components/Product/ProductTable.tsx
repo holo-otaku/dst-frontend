@@ -1,4 +1,4 @@
-import { Image, Alert } from "react-bootstrap";
+import { Alert } from "../ui";
 import { ProductData, ProductDataAttribute } from "./Interface";
 import { useNavigate } from "react-router-dom";
 import React, {
@@ -453,7 +453,7 @@ const ProductTable = ({
   }, [sortState]);
 
   if (products.length === 0) {
-    return <Alert variant="info">查不到任何符合條件的產品!</Alert>;
+    return <Alert>查不到任何符合條件的產品!</Alert>;
   }
 
   return (
@@ -609,7 +609,7 @@ const AuthorizedImage = ({
   }
 
   return (
-    <Image
+    <img
       src={imageSrc}
       alt={alt}
       style={style}

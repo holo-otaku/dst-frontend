@@ -1,5 +1,5 @@
 import { useEffect, useState, useContext } from "react";
-import { Stack, Form, Row, Col, Button } from "react-bootstrap";
+import { Button, Select } from "../ui";
 import useAxios, { RefetchFunction } from "axios-hooks";
 import { SeriesResponse } from "../Series/Interfaces";
 import Backdrop from "../Backdrop/Backdrop";
@@ -183,7 +183,7 @@ export const Search = () => {
   const canBatchSelect = canCreate || canDelete || canArchive;
 
   return (
-    <Stack gap={2}>
+    <div className="flex flex-col gap-2">
       <Backdrop show={pageLoading}>
         <RingLoader color="#36d7b7" />
       </Backdrop>
@@ -208,16 +208,9 @@ export const Search = () => {
           refreshProducts,
         }}
       />
-      <hr />
-      <Stack
-        direction="horizontal"
-        style={{
-          flexGrow: 1,
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <div style={{ display: "flex", gap: "10px" }}>
+      <hr className="border-gray-300 dark:border-gray-600" />
+      <div className="flex grow items-center justify-between">
+        <div className="flex gap-2.5">
           {!showCheckbox ? (
             canBatchSelect && (
               <Button variant="primary" onClick={handleBatchSelect}>
@@ -295,10 +288,10 @@ export const Search = () => {
             </>
           )}
         </div>
-        <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
-          <Form.Select
+        <div className="flex items-center gap-2.5">
+          <Select
             aria-label="每頁數量"
-            size="sm"
+            className="w-auto! py-1 text-sm"
             onChange={(e) =>
               setPageLimit(parseInt(e.target.value || `${pageSizes[0]}`))
             }
@@ -309,9 +302,9 @@ export const Search = () => {
                 {size}
               </option>
             ))}
-          </Form.Select>
+          </Select>
         </div>
-      </Stack>
+      </div>
       <ProductTable
         products={get(productSearchResponse, "data", [])}
         sortState={sortState}
@@ -321,7 +314,7 @@ export const Search = () => {
         setSelectedIds={setSelectedIds}
         seriesId={selectedSeries}
       />
-      <Stack direction="horizontal" className="justify-content-center">
+      <div>
         <Pagination
           {...{
             currentPage,
@@ -329,8 +322,8 @@ export const Search = () => {
             ...PaginateAction,
           }}
         />
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 };
 
@@ -506,11 +499,12 @@ const Bar = ({
   };
 
   return (
-    <Stack gap={2}>
-      <Row className="justify-content-between align-items-center">
-        <Col xs="auto" className="d-flex gap-2">
-          <Form.Select
+    <div className="flex flex-col gap-2">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex gap-2">
+          <Select
             aria-label="系列"
+            className="w-auto!"
             value={selectedSeries}
             onChange={(e) => handleSelect(e)}
           >
@@ -519,9 +513,10 @@ const Bar = ({
                 {series.name}
               </option>
             ))}
-          </Form.Select>
-          <Form.Select
+          </Select>
+          <Select
             aria-label="狀態"
+            className="w-auto!"
             value={status === undefined ? "all" : status}
             onChange={(e) => {
               const value = e.target.value;
@@ -536,15 +531,15 @@ const Bar = ({
             <option value="all">正常產品</option>
             <option value="deleted">已刪除</option>
             <option value="archived">已封存</option>
-          </Form.Select>
-        </Col>
-        <Col xs="auto">
+          </Select>
+        </div>
+        <div>
           <Button variant="success" onClick={handleExport} size="sm">
             匯出 Excel
           </Button>
-        </Col>
-      </Row>
-      <Form>
+        </div>
+      </div>
+      <form>
         <SearchBar
           fields={fields}
           searchFields={searchFields}
@@ -558,8 +553,8 @@ const Bar = ({
           }}
           handleClear={handleClear}
         />
-      </Form>
-    </Stack>
+      </form>
+    </div>
   );
 };
 
@@ -570,24 +565,21 @@ interface ControlBarProps {
 
 const ControlBar = ({ handleSearch, handleClear }: ControlBarProps) => {
   return (
-    <Row className="g-2 my-2 justify-content-end">
-      <Col xs="auto">
-        <Button
-          type="submit"
-          onClick={(event) => {
-            event.preventDefault();
-            handleSearch();
-          }}
-        >
-          搜尋
-        </Button>
-      </Col>
-      <Col xs="auto">
-        <Button type="reset" onClick={handleClear}>
-          清空
-        </Button>
-      </Col>
-    </Row>
+    <div className="my-2 flex justify-end gap-2">
+      <Button
+        type="submit"
+        onClick={(event) => {
+          event.preventDefault();
+          handleSearch();
+        }}
+      >
+        搜尋
+      </Button>
+
+      <Button type="reset" onClick={handleClear}>
+        清空
+      </Button>
+    </div>
   );
 };
 

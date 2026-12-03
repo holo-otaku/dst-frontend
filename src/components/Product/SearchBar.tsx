@@ -11,7 +11,6 @@ import {
   ProductSearchPayloadOperation,
 } from "./Interface";
 import { get, orderBy } from "lodash";
-import { Accordion, Col, Row, Stack } from "react-bootstrap";
 
 interface SearchBarProps {
   fields: SeriesField[];
@@ -21,6 +20,7 @@ interface SearchBarProps {
 }
 
 const MAX_FAVORITE_FIELDS = 3;
+const grid = "grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-4";
 
 export const SearchBar = ({
   fields,
@@ -45,9 +45,9 @@ export const SearchBar = ({
       (searchField) => searchField.fieldId === id
     );
     const wrap = (children: React.ReactNode) => (
-      <Col key={id} xs={12} md={6} lg={3}>
+      <div key={id} className="min-w-0">
         {children}
-      </Col>
+      </div>
     );
     const handleChange = (
       value: string | number | boolean,
@@ -101,18 +101,16 @@ export const SearchBar = ({
   };
 
   return (
-    <Stack gap={2}>
-      <Row className="g-2">{favoriteFields.map(renderField)}</Row>
+    <div className="flex flex-col gap-2">
+      <div className={grid}>{favoriteFields.map(renderField)}</div>
       {hideFields.length !== 0 && (
-        <Accordion>
-          <Accordion.Item eventKey={"0"}>
-            <Accordion.Header>更多選項</Accordion.Header>
-            <Accordion.Body>
-              <Row className="g-2">{hideFields.map(renderField)}</Row>
-            </Accordion.Body>
-          </Accordion.Item>
-        </Accordion>
+        <details className="group rounded-md border border-gray-200 dark:border-gray-700">
+          <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 select-none after:transition-transform after:content-['▾'] group-open:border-b group-open:border-gray-200 group-open:after:rotate-180 dark:group-open:border-gray-700">
+            更多選項
+          </summary>
+          <div className={`${grid} p-4`}>{hideFields.map(renderField)}</div>
+        </details>
       )}
-    </Stack>
+    </div>
   );
 };

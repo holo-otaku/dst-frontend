@@ -1,4 +1,4 @@
-import { Button, Col, Form, Row, Stack } from "react-bootstrap";
+import { Button, Select } from "../ui";
 import FormTable from "./FormTable";
 import {
   SeriesDetailResponse,
@@ -227,99 +227,85 @@ export const Edit = () => {
     copyProductLoading;
 
   return (
-    <Stack>
+    <div className="flex flex-col">
       <Backdrop show={pageLoading}>
         <RingLoader color="#36d7b7" />
       </Backdrop>
-      <Row className="mb-1 g-1 align-item-center">
-        <Col xs="auto">
-          <Button
-            variant={isDeleted ? "success" : "danger"}
-            disabled={!canDelete}
-            onClick={handleDeleteRestore}
-          >
-            {isDeleted ? "還原" : "刪除"}
-          </Button>
-        </Col>
-        {permissions.includes("archive.create") && (
-          <Col xs="auto">
-            <Button
-              variant={canArchive ? "primary" : "danger"}
-              onClick={() => {
-                const action = canArchive ? "封存" : "取消封存";
-                if (!window.confirm(`確定要${action}這個商品嗎？`)) {
-                  return;
-                }
+      <div className="mb-1 flex items-center gap-1">
+        <Button
+          variant={isDeleted ? "success" : "danger"}
+          disabled={!canDelete}
+          onClick={handleDeleteRestore}
+        >
+          {isDeleted ? "還原" : "刪除"}
+        </Button>
 
-                if (canArchive) {
-                  archiveProduct({ data: { itemIds: [currentId] } }).then(() =>
-                    navigate("/products")
-                  );
-                } else {
-                  deleteArchiveProduct({ data: { itemIds: [currentId] } }).then(
-                    () => navigate("/products")
-                  );
-                }
-              }}
-              disabled={
-                pageLoading ||
-                (canArchive && archiveLoading) ||
-                (!canArchive && deleteArchiveLoading)
+        {permissions.includes("archive.create") && (
+          <Button
+            variant={canArchive ? "primary" : "danger"}
+            onClick={() => {
+              const action = canArchive ? "封存" : "取消封存";
+              if (!window.confirm(`確定要${action}這個商品嗎？`)) {
+                return;
               }
-            >
-              {canArchive ? "封存" : "取消封存"}
-            </Button>
-          </Col>
+
+              if (canArchive) {
+                archiveProduct({ data: { itemIds: [currentId] } }).then(() =>
+                  navigate("/products")
+                );
+              } else {
+                deleteArchiveProduct({ data: { itemIds: [currentId] } }).then(
+                  () => navigate("/products")
+                );
+              }
+            }}
+            disabled={
+              pageLoading ||
+              (canArchive && archiveLoading) ||
+              (!canArchive && deleteArchiveLoading)
+            }
+          >
+            {canArchive ? "封存" : "取消封存"}
+          </Button>
         )}
         {canCreate && (
-          <Col xs="auto">
-            <Button
-              variant="success"
-              onClick={handleCopy}
-              disabled={pageLoading || copyProductLoading}
-            >
-              複製
-            </Button>
-          </Col>
+          <Button
+            variant="success"
+            onClick={handleCopy}
+            disabled={pageLoading || copyProductLoading}
+          >
+            複製
+          </Button>
         )}
-      </Row>
-      <Row className="mb-2">
-        <Col>
-          <Form.Select aria-label="系列" disabled={true}>
-            <option>
-              {series.find((series) => series.id === selectedSeriesId)?.name}
-            </option>
-          </Form.Select>
-        </Col>
-      </Row>
+      </div>
+      <div className="mb-2">
+        <Select aria-label="系列" disabled={true}>
+          <option>
+            {series.find((series) => series.id === selectedSeriesId)?.name}
+          </option>
+        </Select>
+      </div>
       <FormTable
         attributes={displayAttributes}
         fields={fields || []}
         handleInputChange={handleInputChange}
         seriesDetail={seriesDetailResponse?.data}
       />
-      <Row className="g-1 justify-content-end">
-        <Col xs="auto">
-          <Button
-            variant="primary"
-            onClick={handleSubmit}
-            disabled={pageLoading}
-          >
-            儲存
-          </Button>
-        </Col>
-        <Col xs="auto">
-          <Button
-            variant="secondary"
-            onClick={() => {
-              navigate("/products");
-            }}
-            disabled={pageLoading}
-          >
-            取消
-          </Button>
-        </Col>
-      </Row>
-    </Stack>
+      <div className="mt-2 flex justify-end gap-1">
+        <Button variant="primary" onClick={handleSubmit} disabled={pageLoading}>
+          儲存
+        </Button>
+
+        <Button
+          variant="secondary"
+          onClick={() => {
+            navigate("/products");
+          }}
+          disabled={pageLoading}
+        >
+          取消
+        </Button>
+      </div>
+    </div>
   );
 };

@@ -1,5 +1,5 @@
 import { get } from "lodash";
-import { InputGroup, Form } from "react-bootstrap";
+import { Input, InputGroup } from "../../ui";
 import { IFilterProps } from "./types";
 import { useFieldAutoComplete } from "../../../hooks";
 
@@ -24,9 +24,8 @@ export const StringFilter = ({
   const dataListId = `list-${id}`;
 
   return (
-    <InputGroup>
-      <InputGroup.Text>{title}</InputGroup.Text>
-      <Form.Control
+    <InputGroup label={title}>
+      <Input
         aria-label={title}
         list={dataListId}
         type="text"
