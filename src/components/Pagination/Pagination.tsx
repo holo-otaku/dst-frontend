@@ -9,7 +9,7 @@ export interface PaginationProps {
 }
 
 const item =
-  "-ml-px flex min-w-9 items-center justify-center border border-gray-300 px-3 py-1.5 first:ml-0 first:rounded-l-md last:rounded-r-md dark:border-gray-600";
+  "flex min-w-9 items-center justify-center border border-gray-300 px-3 py-1.5 dark:border-gray-600";
 const button = `${item} text-primary hover:bg-gray-100 dark:hover:bg-gray-700`;
 
 const MyPagination = ({
@@ -21,8 +21,8 @@ const MyPagination = ({
   next,
   last,
 }: PaginationProps) => (
-  <nav aria-label="pagination" className="flex justify-center">
-    <ul className="mb-4 flex">
+  <nav aria-label="pagination" className="mt-2 flex justify-center">
+    <ul className="mb-4 flex -space-x-px [&>li:first-child>*]:rounded-l-md [&>li:last-child>*]:rounded-r-md">
       <li className="contents">
         <button
           type="button"

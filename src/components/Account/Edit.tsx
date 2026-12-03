@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { Stack, Button, Form, InputGroup } from "react-bootstrap";
+import { Button, Input, Select, InputGroup } from "../ui";
 import useAxios from "axios-hooks";
 import { ScaleLoader } from "react-spinners";
 import { useNavigate, useParams } from "react-router-dom";
@@ -73,36 +73,33 @@ export const Edit = () => {
   const pageLoading = userLoading || roleLoading || editLoading;
 
   return (
-    <Stack gap={2}>
+    <div className="flex flex-col gap-2">
       <Backdrop show={pageLoading}>
         <ScaleLoader color="#36d7b7" />
       </Backdrop>
-      <Stack direction="horizontal" gap={3}>
-        <InputGroup>
-          <InputGroup.Text>名稱</InputGroup.Text>
-          <Form.Control
+      <div className="flex gap-3">
+        <InputGroup label="名稱">
+          <Input
             aria-label="名稱"
-            isInvalid={username === ""}
+            invalid={username === ""}
             value={username}
             onChange={(e) => setUsername(e.target.value)}
           />
         </InputGroup>
-      </Stack>
-      <Stack direction="horizontal" gap={3}>
-        <InputGroup>
-          <InputGroup.Text>密碼</InputGroup.Text>
-          <Form.Control
+      </div>
+      <div className="flex gap-3">
+        <InputGroup label="密碼">
+          <Input
             aria-label="密碼"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
         </InputGroup>
-      </Stack>
-      <Stack direction="horizontal" gap={3}>
-        <InputGroup>
-          <InputGroup.Text>角色</InputGroup.Text>
-          <Form.Select
+      </div>
+      <div className="flex gap-3">
+        <InputGroup label="角色">
+          <Select
             aria-label="角色"
             value={roleId}
             onChange={(e) => setRoleId(e.target.value)}
@@ -113,11 +110,11 @@ export const Edit = () => {
                 {role.name}
               </option>
             ))}
-          </Form.Select>
+          </Select>
         </InputGroup>
-      </Stack>
-      <Stack direction="horizontal" gap={3} className="mt-3">
-        <div className="flex-grow-1" />
+      </div>
+      <div className="mt-3 flex gap-3">
+        <div className="grow" />
         <Button
           variant="primary"
           disabled={!isValidPayload}
@@ -128,7 +125,7 @@ export const Edit = () => {
         <Button variant="outline-warning" onClick={() => navigate("/accounts")}>
           取消
         </Button>
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 };

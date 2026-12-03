@@ -1,5 +1,5 @@
+import { tableClass } from "../ui";
 import React from "react";
-import { Form } from "react-bootstrap";
 import { PermissionData } from "./Interfaces";
 
 interface PermissionTableProps {
@@ -59,7 +59,7 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
   };
 
   return (
-    <table className="table table-striped table-bordered">
+    <table className={tableClass()}>
       <thead>
         <tr>
           <th style={{ width: "30%" }}>大功能</th>
@@ -70,15 +70,18 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
         {Object.keys(groupedPermissions).map((category) => (
           <tr key={category}>
             <td>
-              <Form.Check
-                type="checkbox"
-                label={category}
-                aria-label={category}
-                checked={groupedPermissions[category].every((permission) =>
-                  rolePermissionIds.includes(permission.id)
-                )}
-                onChange={() => handleSelectCategory(category)}
-              />
+              <label className="inline-flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  className="accent-primary h-4 w-4"
+                  aria-label={category}
+                  checked={groupedPermissions[category].every((permission) =>
+                    rolePermissionIds.includes(permission.id)
+                  )}
+                  onChange={() => handleSelectCategory(category)}
+                />
+                {category}
+              </label>
             </td>
             <td>
               <div style={{ display: "flex", flexWrap: "wrap" }}>
@@ -93,13 +96,16 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
                         }}
                       />
                     )}
-                    <Form.Check
-                      type="checkbox"
-                      label={permission.name.split(".")[1]}
-                      aria-label={permission.name}
-                      checked={rolePermissionIds.includes(permission.id)}
-                      onChange={() => handlePermissionChange(permission.id)}
-                    />
+                    <label className="inline-flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        className="accent-primary h-4 w-4"
+                        aria-label={permission.name}
+                        checked={rolePermissionIds.includes(permission.id)}
+                        onChange={() => handlePermissionChange(permission.id)}
+                      />
+                      {permission.name.split(".")[1]}
+                    </label>
                   </React.Fragment>
                 ))}
               </div>

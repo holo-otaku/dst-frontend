@@ -1,6 +1,6 @@
+import { Page, tableClass } from "../ui";
 import useAxios from "axios-hooks";
 import { useEffect } from "react";
-import { Container, Stack, Table } from "react-bootstrap";
 import { IActivityLogResponse } from "./Interface";
 import Backdrop from "../Backdrop/Backdrop";
 import { HashLoader } from "react-spinners";
@@ -41,25 +41,23 @@ const ActivityLog = () => {
   const logs = get(activityLog, "data", []) as IActivityLogResponse["data"];
 
   return (
-    <Container fluid>
-      <Stack gap={3} className="mt-2">
-        {loading && (
-          <Backdrop show={loading}>
-            <HashLoader color="#36d7b7" />
-          </Backdrop>
-        )}
-        <LogTable data={logs} />
-        <Stack direction="horizontal" className="justify-content-center">
-          <Pagination
-            {...{
-              currentPage,
-              availablePages,
-              ...PaginateAction,
-            }}
-          />
-        </Stack>
-      </Stack>
-    </Container>
+    <Page>
+      {loading && (
+        <Backdrop show={loading}>
+          <HashLoader color="#36d7b7" />
+        </Backdrop>
+      )}
+      <LogTable data={logs} />
+      <div>
+        <Pagination
+          {...{
+            currentPage,
+            availablePages,
+            ...PaginateAction,
+          }}
+        />
+      </div>
+    </Page>
   );
 };
 
@@ -68,7 +66,7 @@ interface ILogTableProps {
 }
 
 const LogTable = ({ data }: ILogTableProps) => (
-  <Table striped bordered>
+  <table className={tableClass()}>
     <thead>
       <tr>
         <th>路徑</th>
@@ -88,7 +86,9 @@ const LogTable = ({ data }: ILogTableProps) => (
           <td>{JSON.stringify(get(log, "payload", {}))}</td>
           <td>{log.userName}</td>
           {/* 401/403 = 登入失敗或被權限擋下 */}
-          <td className={(log.status ?? 0) >= 400 ? "text-danger fw-bold" : ""}>
+          <td
+            className={(log.status ?? 0) >= 400 ? "font-bold text-red-600" : ""}
+          >
             {log.status}
           </td>
           <td title={log.userAgent ?? undefined}>{log.ip}</td>
@@ -96,7 +96,7 @@ const LogTable = ({ data }: ILogTableProps) => (
         </tr>
       ))}
     </tbody>
-  </Table>
+  </table>
 );
 
 export default ActivityLog;

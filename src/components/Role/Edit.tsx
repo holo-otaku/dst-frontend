@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { Stack, Button, Form, InputGroup } from "react-bootstrap";
+import { Button, Input, InputGroup } from "../ui";
 import useAxios from "axios-hooks";
 import { ScaleLoader } from "react-spinners";
 import { useNavigate, useParams } from "react-router-dom";
@@ -96,30 +96,29 @@ export const Edit = () => {
   };
 
   return (
-    <Stack gap={2}>
+    <div className="flex flex-col gap-2">
       <Backdrop show={detailLoading || permissionLoading || editLoading}>
         <ScaleLoader color="#36d7b7" />
       </Backdrop>
-      <Stack direction="horizontal" gap={3}>
-        <InputGroup>
-          <InputGroup.Text>名稱</InputGroup.Text>
-          <Form.Control
+      <div className="flex gap-3">
+        <InputGroup label="名稱">
+          <Input
             aria-label="名稱"
-            isInvalid={rolename === ""}
+            invalid={rolename === ""}
             value={rolename}
             onChange={(e) => setRolename(e.target.value)}
           />
         </InputGroup>
-      </Stack>
-      <Stack direction="horizontal" gap={3}>
+      </div>
+      <div className="flex gap-3">
         <PermissionTable
           permissions={permissions}
           rolePermissionIds={rolePermissionIds}
           setRolePermissionIds={setRolePermissionIds}
         />
-      </Stack>
-      <Stack direction="horizontal" gap={3} className="mt-3">
-        <div className="flex-grow-1" />
+      </div>
+      <div className="mt-3 flex gap-3">
+        <div className="grow" />
         <Button
           variant="primary"
           disabled={!rolename || rolePermissionIds.length === 0}
@@ -130,7 +129,7 @@ export const Edit = () => {
         <Button variant="outline-warning" onClick={() => navigate("/roles")}>
           取消
         </Button>
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 };

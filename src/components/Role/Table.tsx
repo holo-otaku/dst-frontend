@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { Table, Button } from "react-bootstrap";
+import { Button, tableClass } from "../ui";
 import { RoleData } from "./Interfaces";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context";
@@ -18,7 +18,7 @@ const RoleTable = ({ roles, onDeleteRole }: RoleTableProps) => {
 
   return (
     <div>
-      <Table striped bordered hover>
+      <table className={tableClass(true)}>
         <thead>
           <tr>
             <th>ID</th>
@@ -58,7 +58,7 @@ const RoleTable = ({ roles, onDeleteRole }: RoleTableProps) => {
             </tr>
           ))}
         </tbody>
-      </Table>
+      </table>
     </div>
   );
 };

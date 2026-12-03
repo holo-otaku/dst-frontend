@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { Stack } from "react-bootstrap";
 import useAxios from "axios-hooks";
 import { RoleResponse } from "./Interfaces";
 import Backdrop from "../Backdrop/Backdrop";
@@ -58,14 +57,14 @@ export const Search = () => {
   };
 
   return (
-    <Stack>
+    <div className="flex flex-col">
       <Backdrop show={pageLoading || deleteLoading}>
         <RingLoader color="#36d7b7" />
       </Backdrop>
       {roleResponse && (
         <RoleTable roles={roleResponse.data} onDeleteRole={handleDeleteRole} />
       )}
-      <Stack direction="horizontal" className="justify-content-center">
+      <div>
         <Pagination
           {...{
             currentPage,
@@ -73,7 +72,7 @@ export const Search = () => {
             ...PaginateAction,
           }}
         />
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 };
