@@ -181,6 +181,7 @@ export const Edit = () => {
         <InputGroup>
           <InputGroup.Text>系列</InputGroup.Text>
           <Form.Control
+            aria-label="系列"
             isInvalid={name === ""}
             defaultValue={name}
             onChange={(e) => setName(e.target.value)}
@@ -193,6 +194,7 @@ export const Edit = () => {
           <Button
             variant="info"
             className="p-2 d-flex align-items-center justify-content-center"
+            aria-label="新增欄位"
             onClick={handleAdd}
           >
             <IoAddOutline />

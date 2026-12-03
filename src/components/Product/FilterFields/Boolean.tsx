@@ -17,6 +17,7 @@ export const BooleanFilter = ({
     <InputGroup>
       <InputGroup.Text>{title}</InputGroup.Text>
       <Form.Select
+        aria-label={title}
         value={value ? "true" : "false"}
         onChange={handleValueChange}
       >

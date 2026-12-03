@@ -76,6 +76,7 @@ const renderFormControl = (
         <Form.Check
           type="switch"
           id={`switch-${field.id}`}
+          aria-label={field.name}
           onChange={(e) =>
             handleInputChange(
               field.id as number,
@@ -94,6 +95,7 @@ const renderFormControl = (
             handleInputChange(field.id as number, e.target.value)
           }
           value={fieldValue !== "" ? (fieldValue as string) : getTodayDate()} // Set the value to fieldValue or today's date
+          aria-label={field.name}
           type="date" // Use "date" to show only the date picker without time
           isInvalid={field.isRequired && fieldValue === ""}
         />
@@ -117,6 +119,7 @@ const renderFormControl = (
     case "text":
       return (
         <textarea
+          aria-label={field.name}
           onChange={(e) =>
             handleInputChange(field.id as number, e.target.value)
           }
@@ -130,6 +133,7 @@ const renderFormControl = (
   return (
     <>
       <Form.Control
+        aria-label={field.name}
         onChange={(e) => handleInputChange(field.id as number, e.target.value)}
         value={(fieldValue as string | null | undefined) ?? ""}
         type={dataType}
@@ -216,6 +220,7 @@ const PictureFormControl = ({
         </Form.Text>
         <Form.Control
           onChange={handleFileInputChange}
+          aria-label={field.name}
           type="file"
           accept="image/*"
           isInvalid={field.isRequired && !picture}

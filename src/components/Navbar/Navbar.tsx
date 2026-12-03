@@ -147,7 +147,11 @@ const MyNavbar: React.FC = () => {
             )}
           </Nav>
           <Nav>
-            <Nav.Link onClick={toggleColorMode} className="mx-2">
+            <Nav.Link
+              onClick={toggleColorMode}
+              className="mx-2"
+              aria-label="切換深色模式"
+            >
               {colorMode === "light" ? <FaMoon /> : <FaSun />}
             </Nav.Link>
           </Nav>
@@ -156,7 +160,7 @@ const MyNavbar: React.FC = () => {
               placement="bottom"
               overlay={<Tooltip>登出</Tooltip>}
             >
-              <Nav.Link onClick={() => logout()}>
+              <Nav.Link onClick={() => logout()} aria-label="登出">
                 <MdLogout />
               </Nav.Link>
             </OverlayTrigger>

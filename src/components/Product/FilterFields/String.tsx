@@ -27,6 +27,7 @@ export const StringFilter = ({
     <InputGroup>
       <InputGroup.Text>{title}</InputGroup.Text>
       <Form.Control
+        aria-label={title}
         list={dataListId}
         type="text"
         value={value}

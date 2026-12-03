@@ -78,6 +78,7 @@ export const NumberFilter = ({
       <InputGroup.Text>{title}</InputGroup.Text>
       {ProductSearchPayloadOperation.RANGE === operator && (
         <Form.Control
+          aria-label={`${title} 最小值`}
           value={
             operator === ProductSearchPayloadOperation.RANGE ? range.min : value
           }
@@ -90,13 +91,18 @@ export const NumberFilter = ({
           list={dataListId}
         />
       )}
-      <Form.Select onChange={handleOperatorChange} value={operator}>
+      <Form.Select
+        aria-label={`${title} 條件`}
+        onChange={handleOperatorChange}
+        value={operator}
+      >
         <option value={ProductSearchPayloadOperation.EQUAL}>=</option>
         <option value={ProductSearchPayloadOperation.GREATER}>{">="}</option>
         <option value={ProductSearchPayloadOperation.LESS}>{"<="}</option>
         <option value={ProductSearchPayloadOperation.RANGE}>{"~"}</option>
       </Form.Select>
       <Form.Control
+        aria-label={title}
         value={
           operator === ProductSearchPayloadOperation.RANGE ? range.max : value
         }

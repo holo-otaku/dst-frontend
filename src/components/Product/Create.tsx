@@ -147,7 +147,7 @@ export const Create = () => {
       </Modal>
       <Row className="mb-2">
         <Col>
-          <Form.Select onChange={(e) => handleSelect(e)}>
+          <Form.Select aria-label="系列" onChange={(e) => handleSelect(e)}>
             {[
               <option key={0} value={0}>
                 請選擇系列

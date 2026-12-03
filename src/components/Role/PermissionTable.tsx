@@ -73,6 +73,7 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
               <Form.Check
                 type="checkbox"
                 label={category}
+                aria-label={category}
                 checked={groupedPermissions[category].every((permission) =>
                   rolePermissionIds.includes(permission.id)
                 )}
@@ -95,6 +96,7 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
                     <Form.Check
                       type="checkbox"
                       label={permission.name.split(".")[1]}
+                      aria-label={permission.name}
                       checked={rolePermissionIds.includes(permission.id)}
                       onChange={() => handlePermissionChange(permission.id)}
                     />

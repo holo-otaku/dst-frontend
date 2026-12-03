@@ -118,6 +118,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
                     variant="secondary"
                     size="sm"
                     className="p-0 mb-1"
+                    aria-label="上移"
                     onClick={() => handleMoveUp(index)}
                     disabled={isFieldDisabled(field, FieldAction.MOVE_UP)}
                   >
@@ -129,6 +130,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
                     variant="secondary"
                     size="sm"
                     className="p-0"
+                    aria-label="下移"
                     onClick={() => handleMoveDown(index)}
                     disabled={isFieldDisabled(field, FieldAction.MOVE_DOWN)}
                   >
@@ -141,6 +143,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
             <td className="align-middle text-center">
               <InputGroup>
                 <Form.Control
+                  aria-label="欄位名稱"
                   value={field.name}
                   isInvalid={field.name === ""}
                   onChange={(e) =>
@@ -152,6 +155,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
             </td>
             <td className="align-middle text-center">
               <Form.Select
+                aria-label="資料類型"
                 value={field.dataType}
                 onChange={(e) =>
                   handleEdit(index, SeriesFieldKey.dataType, e.target.value)
@@ -169,6 +173,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
               <Form.Check
                 type="switch"
                 className="fs-5"
+                aria-label="篩選條件"
                 checked={field.isFiltered}
                 onChange={(e) =>
                   handleEdit(index, SeriesFieldKey.isFiltered, e.target.checked)
@@ -180,6 +185,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
               <Form.Check
                 type="switch"
                 className="fs-5"
+                aria-label="必填"
                 checked={field.isRequired}
                 onChange={(e) =>
                   handleEdit(index, SeriesFieldKey.isRequired, e.target.checked)
@@ -191,6 +197,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
               <Form.Check
                 type="switch"
                 className="fs-5"
+                aria-label="Erp欄位"
                 checked={field.searchErp}
                 onChange={(e) =>
                   handleEdit(index, SeriesFieldKey.searchErp, e.target.checked)
@@ -202,6 +209,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
               <Form.Check
                 type="switch"
                 className="fs-5"
+                aria-label="限制讀取"
                 checked={field.isLimitField}
                 onChange={(e) =>
                   handleEdit(
@@ -218,6 +226,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
                 variant="outline-danger"
                 className="rounded-circle"
                 size="sm"
+                aria-label="刪除欄位"
                 onClick={() => handleDelete(index)}
                 disabled={isFieldDisabled(field, FieldAction.DELETE)}
               >

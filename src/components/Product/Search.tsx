@@ -297,6 +297,7 @@ export const Search = () => {
         </div>
         <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
           <Form.Select
+            aria-label="每頁數量"
             size="sm"
             onChange={(e) =>
               setPageLimit(parseInt(e.target.value || `${pageSizes[0]}`))
@@ -508,7 +509,11 @@ const Bar = ({
     <Stack gap={2}>
       <Row className="justify-content-between align-items-center">
         <Col xs="auto" className="d-flex gap-2">
-          <Form.Select value={selectedSeries} onChange={(e) => handleSelect(e)}>
+          <Form.Select
+            aria-label="系列"
+            value={selectedSeries}
+            onChange={(e) => handleSelect(e)}
+          >
             {series.map((series) => (
               <option key={series.id} value={series.id}>
                 {series.name}
@@ -516,6 +521,7 @@ const Bar = ({
             ))}
           </Form.Select>
           <Form.Select
+            aria-label="狀態"
             value={status === undefined ? "all" : status}
             onChange={(e) => {
               const value = e.target.value;

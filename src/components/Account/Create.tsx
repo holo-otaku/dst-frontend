@@ -84,6 +84,7 @@ export const Create = () => {
         <InputGroup>
           <InputGroup.Text>名稱</InputGroup.Text>
           <Form.Control
+            aria-label="名稱"
             isInvalid={username === ""}
             onChange={(e) => setUsername(e.target.value)}
           />
@@ -93,6 +94,7 @@ export const Create = () => {
         <InputGroup>
           <InputGroup.Text>密碼</InputGroup.Text>
           <Form.Control
+            aria-label="密碼"
             isInvalid={password === ""}
             type="password"
             onChange={(e) => setPassword(e.target.value)}
@@ -103,6 +105,7 @@ export const Create = () => {
         <InputGroup>
           <InputGroup.Text>角色</InputGroup.Text>
           <Form.Select
+            aria-label="角色"
             value={roleId}
             onChange={(e) => setRoleId(e.target.value)}
           >

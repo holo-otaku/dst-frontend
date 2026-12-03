@@ -104,6 +104,7 @@ export const Edit = () => {
         <InputGroup>
           <InputGroup.Text>名稱</InputGroup.Text>
           <Form.Control
+            aria-label="名稱"
             isInvalid={rolename === ""}
             value={rolename}
             onChange={(e) => setRolename(e.target.value)}

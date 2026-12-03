@@ -285,7 +285,7 @@ export const Edit = () => {
       </Row>
       <Row className="mb-2">
         <Col>
-          <Form.Select disabled={true}>
+          <Form.Select aria-label="系列" disabled={true}>
             <option>
               {series.find((series) => series.id === selectedSeriesId)?.name}
             </option>

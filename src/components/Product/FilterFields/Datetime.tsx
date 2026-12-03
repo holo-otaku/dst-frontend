@@ -31,12 +31,17 @@ export const DatetimeFilter = ({
   return (
     <InputGroup>
       <InputGroup.Text>{title}</InputGroup.Text>
-      <Form.Select value={operator} onChange={handleOperatorChange}>
+      <Form.Select
+        aria-label={`${title} 條件`}
+        value={operator}
+        onChange={handleOperatorChange}
+      >
         <option value={ProductSearchPayloadOperation.EQUAL}>=</option>
         <option value={ProductSearchPayloadOperation.GREATER}>{">="}</option>
         <option value={ProductSearchPayloadOperation.LESS}>{"<="}</option>
       </Form.Select>
       <Form.Control
+        aria-label={title}
         className="w-50"
         type="date"
         value={value}
