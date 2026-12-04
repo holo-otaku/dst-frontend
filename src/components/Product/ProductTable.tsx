@@ -1,4 +1,4 @@
-import { Image, Alert } from "react-bootstrap";
+import { Alert } from "../ui";
 import { ProductData, ProductDataAttribute } from "./Interface";
 import { useNavigate } from "react-router-dom";
 import React, {
@@ -7,10 +7,8 @@ import React, {
   useMemo,
   useCallback,
   useRef,
-  useContext,
 } from "react";
 import useAxios from "axios-hooks";
-import { ColorModeContext } from "../../context";
 import {
   ModuleRegistry,
   AllCommunityModule,
@@ -62,7 +60,6 @@ const ProductTable = ({
   seriesId,
 }: ProductTableProps) => {
   const navigate = useNavigate();
-  const { colorMode } = useContext(ColorModeContext);
   const [maxHeight, setMaxHeight] = useState("400px");
   const gridRef = useRef<AgGridReact>(null);
   const lastContextMenuPos = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -95,26 +92,27 @@ const ProductTable = ({
     []
   );
 
-  // 自定義 theme：基於 themeQuartz，依 colorMode 切換亮/暗色
-  const customTheme = useMemo(() => {
-    const isDark = colorMode === "dark";
-    return themeQuartz.withParams({
-      backgroundColor: isDark ? "#1e293b" : "#f8fafc",
-      foregroundColor: isDark ? "#e2e8f0" : "#1e3a8a",
-      borderColor: isDark ? "#334155" : "#e2e8f0",
-      headerBackgroundColor: isDark ? "#0f172a" : "#ffffff",
-      oddRowBackgroundColor: isDark ? "#1e293b" : "#f8fafc",
-      rowHoverColor: isDark ? "#334155" : "#f1f5f9",
-      selectedRowBackgroundColor: isDark ? "#1d4ed8" : "#dbeafe",
-      fontFamily: '"Fira Sans", sans-serif',
-      fontSize: 14,
-      rowHeight: 88,
-      headerHeight: 48,
-      cellHorizontalPadding: 16,
-      checkboxCheckedShapeColor: "#3b82f6",
-      borderRadius: 8,
-    });
-  }, [colorMode]);
+  // 顏色走 ProductTable.css 的 --pt-* 變數，深淺色由 CSS 切換
+  const customTheme = useMemo(
+    () =>
+      themeQuartz.withParams({
+        backgroundColor: "var(--pt-bg)",
+        foregroundColor: "var(--pt-text)",
+        borderColor: "var(--pt-border)",
+        headerBackgroundColor: "var(--pt-header-bg)",
+        oddRowBackgroundColor: "var(--pt-bg)",
+        rowHoverColor: "var(--pt-hover)",
+        selectedRowBackgroundColor: "var(--pt-selected)",
+        fontFamily: '"Fira Sans", sans-serif',
+        fontSize: 14,
+        rowHeight: 88,
+        headerHeight: 48,
+        cellHorizontalPadding: 16,
+        checkboxCheckedShapeColor: "var(--pt-secondary)",
+        borderRadius: 8,
+      }),
+    []
+  );
 
   useEffect(() => {
     const calculateMaxHeight = () => {
@@ -239,7 +237,7 @@ const ProductTable = ({
       suppressMovable: true,
       resizable: true,
       cellClass: "monospace-cell",
-      cellStyle: { color: "#2563eb", fontWeight: "500" },
+      cellStyle: { color: "var(--pt-id)", fontWeight: "500" },
     });
 
     attributes.forEach((attr: ProductDataAttribute) => {
@@ -301,7 +299,7 @@ const ProductTable = ({
           if (data?.isDeleted || data?.hasArchive) {
             return undefined;
           }
-          return { backgroundColor: "#DBEAFE" };
+          return { backgroundColor: "var(--pt-erp-bg)" };
         },
       });
     });
@@ -453,7 +451,7 @@ const ProductTable = ({
   }, [sortState]);
 
   if (products.length === 0) {
-    return <Alert variant="info">查不到任何符合條件的產品!</Alert>;
+    return <Alert>查不到任何符合條件的產品!</Alert>;
   }
 
   return (
@@ -609,7 +607,7 @@ const AuthorizedImage = ({
   }
 
   return (
-    <Image
+    <img
       src={imageSrc}
       alt={alt}
       style={style}

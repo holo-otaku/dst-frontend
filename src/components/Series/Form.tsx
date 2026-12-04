@@ -1,4 +1,4 @@
-import { Table, Form, InputGroup, Button, Stack } from "react-bootstrap";
+import { Button, Input, Select, Switch, Table } from "../ui";
 import { SeriesField, SeriesFieldDataType, SeriesFieldKey } from "./Interfaces";
 import { BiMinus } from "react-icons/bi";
 import { AiOutlineCaretUp, AiOutlineCaretDown } from "react-icons/ai";
@@ -91,9 +91,9 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
   };
 
   return (
-    <Table striped bordered>
+    <Table>
       <thead>
-        <tr className="align-middle text-center">
+        <tr className="text-center">
           <th>調整</th>
           <th>#</th>
           <th>欄位名稱</th>
@@ -109,15 +109,16 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
         {fields.map((field, index) => (
           <tr
             key={field.id || field.sequence}
-            className={field.isErp ? "table-primary" : ""}
+            className={field.isErp ? "bg-violet-100! dark:bg-violet-950!" : ""}
           >
             <td className={index === 0 ? "align-bottom" : ""}>
-              <Stack>
+              <div className="flex flex-col">
                 {index > 0 && (
                   <Button
                     variant="secondary"
                     size="sm"
-                    className="p-0 mb-1"
+                    className="mb-1 px-0 py-0"
+                    aria-label="上移"
                     onClick={() => handleMoveUp(index)}
                     disabled={isFieldDisabled(field, FieldAction.MOVE_UP)}
                   >
@@ -128,30 +129,31 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
                   <Button
                     variant="secondary"
                     size="sm"
-                    className="p-0"
+                    className="px-0 py-0"
+                    aria-label="下移"
                     onClick={() => handleMoveDown(index)}
                     disabled={isFieldDisabled(field, FieldAction.MOVE_DOWN)}
                   >
                     <AiOutlineCaretDown />
                   </Button>
                 )}
-              </Stack>
+              </div>
             </td>
-            <td className="align-middle text-center">{index + 1}</td>
-            <td className="align-middle text-center">
-              <InputGroup>
-                <Form.Control
-                  value={field.name}
-                  isInvalid={field.name === ""}
-                  onChange={(e) =>
-                    handleEdit(index, SeriesFieldKey.name, e.target.value)
-                  }
-                  disabled={isFieldDisabled(field, FieldAction.NAME)}
-                />
-              </InputGroup>
+            <td className="text-center align-middle">{index + 1}</td>
+            <td className="text-center align-middle">
+              <Input
+                aria-label="欄位名稱"
+                value={field.name}
+                invalid={field.name === ""}
+                onChange={(e) =>
+                  handleEdit(index, SeriesFieldKey.name, e.target.value)
+                }
+                disabled={isFieldDisabled(field, FieldAction.NAME)}
+              />
             </td>
-            <td className="align-middle text-center">
-              <Form.Select
+            <td className="text-center align-middle">
+              <Select
+                aria-label="資料類型"
                 value={field.dataType}
                 onChange={(e) =>
                   handleEdit(index, SeriesFieldKey.dataType, e.target.value)
@@ -163,12 +165,11 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
                 <option value="datetime">日期</option>
                 <option value="boolean">布林值</option>
                 <option value="picture">圖片</option>
-              </Form.Select>
+              </Select>
             </td>
-            <td className="align-middle text-center">
-              <Form.Check
-                type="switch"
-                className="fs-5"
+            <td className="text-center align-middle">
+              <Switch
+                aria-label="篩選條件"
                 checked={field.isFiltered}
                 onChange={(e) =>
                   handleEdit(index, SeriesFieldKey.isFiltered, e.target.checked)
@@ -176,10 +177,9 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
                 disabled={isFieldDisabled(field, FieldAction.IS_FILTERED)}
               />
             </td>
-            <td className="align-middle text-center">
-              <Form.Check
-                type="switch"
-                className="fs-5"
+            <td className="text-center align-middle">
+              <Switch
+                aria-label="必填"
                 checked={field.isRequired}
                 onChange={(e) =>
                   handleEdit(index, SeriesFieldKey.isRequired, e.target.checked)
@@ -187,10 +187,9 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
                 disabled={isFieldDisabled(field, FieldAction.IS_REQUIRED)}
               />
             </td>
-            <td className="align-middle text-center">
-              <Form.Check
-                type="switch"
-                className="fs-5"
+            <td className="text-center align-middle">
+              <Switch
+                aria-label="Erp欄位"
                 checked={field.searchErp}
                 onChange={(e) =>
                   handleEdit(index, SeriesFieldKey.searchErp, e.target.checked)
@@ -198,10 +197,9 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
                 disabled={isFieldDisabled(field, FieldAction.SEARCH_ERP)}
               />
             </td>
-            <td className="align-middle text-center">
-              <Form.Check
-                type="switch"
-                className="fs-5"
+            <td className="text-center align-middle">
+              <Switch
+                aria-label="限制讀取"
                 checked={field.isLimitField}
                 onChange={(e) =>
                   handleEdit(
@@ -213,11 +211,12 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
                 disabled={isFieldDisabled(field, FieldAction.IS_LIMIT_FIELD)}
               />
             </td>
-            <td className="align-middle text-center">
+            <td className="text-center align-middle">
               <Button
                 variant="outline-danger"
-                className="rounded-circle"
+                className="rounded-full! px-1.5"
                 size="sm"
+                aria-label="刪除欄位"
                 onClick={() => handleDelete(index)}
                 disabled={isFieldDisabled(field, FieldAction.DELETE)}
               >

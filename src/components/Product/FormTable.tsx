@@ -4,7 +4,7 @@ import {
   SeriesField,
   SeriesFieldDataType,
 } from "../Series/Interfaces";
-import { Form, Table, Image, Button } from "react-bootstrap";
+import { Button, Input, Switch, controlClass, Table } from "../ui";
 import { ProductAttributePayload } from "./Interface";
 import moment from "moment";
 import { useState, useEffect, useRef } from "react";
@@ -24,7 +24,7 @@ const FormTable = ({
   seriesDetail,
 }: FormTableProps) => {
   return (
-    <Table striped bordered hover>
+    <Table hover>
       <thead>
         <tr>
           <th>欄位名稱</th>
@@ -73,9 +73,9 @@ const renderFormControl = (
   switch (dataType) {
     case "switch":
       return (
-        <Form.Check
-          type="switch"
+        <Switch
           id={`switch-${field.id}`}
+          aria-label={field.name}
           onChange={(e) =>
             handleInputChange(
               field.id as number,
@@ -84,18 +84,18 @@ const renderFormControl = (
           }
           // API 回傳布林，編輯中的值可能是 "true"/"false"
           checked={fieldValue === true || fieldValue === "true"}
-          isInvalid={field.isRequired && fieldValue === ""}
         />
       );
     case "datetime":
       return (
-        <Form.Control
+        <Input
           onChange={(e) =>
             handleInputChange(field.id as number, e.target.value)
           }
           value={fieldValue !== "" ? (fieldValue as string) : getTodayDate()} // Set the value to fieldValue or today's date
+          aria-label={field.name}
           type="date" // Use "date" to show only the date picker without time
-          isInvalid={field.isRequired && fieldValue === ""}
+          invalid={field.isRequired && fieldValue === ""}
         />
       );
     case "picture":
@@ -117,24 +117,26 @@ const renderFormControl = (
     case "text":
       return (
         <textarea
+          aria-label={field.name}
           onChange={(e) =>
             handleInputChange(field.id as number, e.target.value)
           }
           value={(fieldValue as string | null | undefined) ?? ""}
           rows={4}
-          style={{ width: "100%" }} // 設定寬度為100%
+          className={controlClass()}
         />
       );
   }
 
   return (
     <>
-      <Form.Control
+      <Input
+        aria-label={field.name}
         onChange={(e) => handleInputChange(field.id as number, e.target.value)}
         value={(fieldValue as string | null | undefined) ?? ""}
         type={dataType}
         {...(dataType === "number" && { step: "any" })}
-        isInvalid={field.isRequired && fieldValue === ""}
+        invalid={field.isRequired && fieldValue === ""}
         list={dataListId}
       />
 
@@ -210,15 +212,16 @@ const PictureFormControl = ({
 
   return (
     <div>
-      <Form.Group controlId="formImage">
-        <Form.Text className="text-muted">
+      <div>
+        <small className="text-sm text-gray-500">
           僅支援圖片格式 (png, jpg, jpeg)
-        </Form.Text>
-        <Form.Control
+        </small>
+        <Input
           onChange={handleFileInputChange}
+          aria-label={field.name}
           type="file"
           accept="image/*"
-          isInvalid={field.isRequired && !picture}
+          invalid={field.isRequired && !picture}
           className="mb-2"
           ref={elfileRef}
         />
@@ -234,12 +237,12 @@ const PictureFormControl = ({
             移除
           </Button>
         )}
-      </Form.Group>
+      </div>
       {picture && (
         <div className="mt-2">
-          <Form.Label>預覽</Form.Label>
-          <div className="d-flex align-items-center">
-            <Image src={picture} alt="Uploaded" style={{ maxWidth: "100%" }} />
+          <div className="mb-2">預覽</div>
+          <div className="flex items-center">
+            <img src={picture} alt="Uploaded" className="max-w-full" />
           </div>
         </div>
       )}

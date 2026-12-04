@@ -1,18 +1,10 @@
 import { useState, useEffect } from "react";
 import SeriesForm from "./Form";
 import { SeriesField, SeriesFieldDataType } from "./Interfaces";
-import {
-  Stack,
-  Button,
-  OverlayTrigger,
-  Tooltip,
-  Form,
-  InputGroup,
-} from "react-bootstrap";
+import { Button, Input, InputGroup } from "../ui";
 import { IoAddOutline } from "react-icons/io5";
 import useAxios from "axios-hooks";
 import Backdrop from "../Backdrop/Backdrop";
-import { ScaleLoader } from "react-spinners";
 import { useNavigate } from "react-router-dom";
 import { AxiosError } from "axios";
 
@@ -116,33 +108,31 @@ export const Create = () => {
   })();
 
   return (
-    <Stack gap={2}>
-      <Backdrop show={createLoading}>
-        <ScaleLoader color="#36d7b7" />
-      </Backdrop>
-      <Stack direction="horizontal" gap={3}>
-        <InputGroup>
-          <InputGroup.Text>系列</InputGroup.Text>
-          <Form.Control
-            isInvalid={name === ""}
+    <div className="flex flex-col gap-2">
+      <Backdrop show={createLoading} />
+      <div className="flex gap-3">
+        <InputGroup label="系列">
+          <Input
+            aria-label="系列"
+            invalid={name === ""}
             onChange={(e) => setName(e.target.value)}
           />
         </InputGroup>
-      </Stack>
+      </div>
       <SeriesForm {...{ fields, setFields }} />
-      <Stack direction="horizontal" gap={3} className="justify-content-center">
-        <OverlayTrigger overlay={<Tooltip>新增欄位</Tooltip>}>
-          <Button
-            variant="info"
-            className="p-2 d-flex align-items-center justify-content-center"
-            onClick={handleAdd}
-          >
-            <IoAddOutline />
-          </Button>
-        </OverlayTrigger>
-      </Stack>
-      <Stack direction="horizontal" gap={3} className="mt-3">
-        <div className="flex-grow-1" />
+      <div className="flex justify-center gap-3">
+        <Button
+          variant="info"
+          className="p-2"
+          title="新增欄位"
+          aria-label="新增欄位"
+          onClick={handleAdd}
+        >
+          <IoAddOutline />
+        </Button>
+      </div>
+      <div className="mt-3 flex gap-3">
+        <div className="grow" />
         <Button
           variant="primary"
           disabled={!isValidPayload}
@@ -158,7 +148,7 @@ export const Create = () => {
         >
           返回
         </Button>
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 };

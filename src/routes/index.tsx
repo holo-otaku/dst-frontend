@@ -21,7 +21,6 @@ import Role, {
   Create as RoleCreate,
   Edit as RoleEdit,
 } from "../components/Role";
-import { Container } from "react-bootstrap";
 import { Outlet, RouteObject, useNavigate } from "react-router-dom";
 import { useContext, useEffect } from "react";
 import { AuthContext } from "../context";
@@ -52,7 +51,9 @@ const Layout = () => {
     <>
       <MyNavbar />
       <MyBreadcrumb />
-      <Outlet />
+      <main>
+        <Outlet />
+      </main>
     </>
   );
 };
@@ -65,7 +66,7 @@ export default [
     children: [
       {
         path: "/",
-        element: <Container fluid>Home</Container>,
+        element: <div className="px-3">Home</div>,
         breadcrumb: "首頁",
       },
       {
@@ -169,7 +170,7 @@ export default [
       },
       {
         path: "*",
-        element: <Container fluid>404</Container>,
+        element: <div className="px-3">404</div>,
         handle: { crumb: "404" },
       },
     ],

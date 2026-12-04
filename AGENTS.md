@@ -18,7 +18,7 @@ The project uses **Yarn** as the package manager and **Vite** for the build pipe
 
 ### Testing
 
-Unit tests: `yarn test` (Vitest, `src/**/*.test.ts`, pure modules only). E2E: `yarn test:e2e` (Playwright, `e2e/`, starts `yarn dev` on :5173).
+Unit tests: `yarn test` (Vitest, `src/**/*.test.ts`, pure modules only). E2E: `yarn test:e2e` (Playwright, `e2e/`, starts Vite on :5174 with the API mocked via `e2e/helpers.ts`; `PW_CHANNEL=chrome` uses the locally installed Chrome).
 
 ## 2. Code Style & Conventions
 
@@ -26,7 +26,7 @@ Unit tests: `yarn test` (Vitest, `src/**/*.test.ts`, pure modules only). E2E: `y
 
 - **Order:**
   1. React and standard hooks (`react`, `react-dom`).
-  2. Third-party libraries (`react-bootstrap`, `lodash`, `axios`, `moment`, `react-icons`).
+  2. Third-party libraries (`lodash`, `axios`, `moment`, `react-icons`).
   3. Context and Hooks (`../../context`, `../../hooks`).
   4. Components and Utils.
   5. Styles/Assets (`.scss`, `.css`).
@@ -58,7 +58,7 @@ Unit tests: `yarn test` (Vitest, `src/**/*.test.ts`, pure modules only). E2E: `y
 
   ```tsx
   import { useContext } from "react";
-  import { Table, Button } from "react-bootstrap";
+  import { Button, tableClass } from "../ui";
   import { AuthContext } from "../../context";
   import { FeatureData } from "./Interfaces";
 
@@ -140,10 +140,10 @@ Defined in `.prettierrc.json`:
 
 ### Styling
 
-- **Tailwind CSS:** Preferred for layout and spacing. Use classes like `mx-1`, `mt-4`, `flex`, `justify-between`.
-- **React-Bootstrap:** Used for high-level components like `Table`, `Button`, `Modal`, `Navbar`, and `NavDropdown`.
-- **SCSS/CSS:** Global styles in `global.scss`.
-- **Dark Mode:** Supported via `ColorModeContext`. Bootstrap components often use `bg="body-tertiary"`.
+- **Tailwind CSS (v4):** All styling. Theme tokens (`primary`, font) and the `dark:` variant live in `src/tailwind.css`.
+- **Shared UI:** `src/components/ui.tsx` (`Button`, `Input`, `Select`, `InputGroup`, `Switch`, `Modal`, `Alert`, `Page`, `tableClass`). Reuse these instead of repeating long class strings. No Bootstrap.
+- **Dark Mode:** `ColorModeContext` sets `<html data-theme="dark">`; style with `dark:` classes (plain CSS uses `[data-theme="dark"]`).
+- **Accessibility:** Give every form control a label or `aria-label`; the e2e tests find controls by it.
 
 ## 4. Security & Environment
 

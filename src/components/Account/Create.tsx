@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
-import { Stack, Button, Form, InputGroup } from "react-bootstrap";
+import { Button, Input, Select, InputGroup } from "../ui";
 import useAxios from "axios-hooks";
-import { ScaleLoader } from "react-spinners";
 import { useNavigate } from "react-router-dom";
 import Backdrop from "../Backdrop/Backdrop";
 import { RoleResponse } from "./Interfaces";
@@ -76,33 +75,31 @@ export const Create = () => {
   const pageLoading = createLoading || roleLoading;
 
   return (
-    <Stack gap={2}>
-      <Backdrop show={pageLoading}>
-        <ScaleLoader color="#36d7b7" />
-      </Backdrop>
-      <Stack direction="horizontal" gap={3}>
-        <InputGroup>
-          <InputGroup.Text>名稱</InputGroup.Text>
-          <Form.Control
-            isInvalid={username === ""}
+    <div className="flex flex-col gap-2">
+      <Backdrop show={pageLoading} />
+      <div className="flex gap-3">
+        <InputGroup label="名稱">
+          <Input
+            aria-label="名稱"
+            invalid={username === ""}
             onChange={(e) => setUsername(e.target.value)}
           />
         </InputGroup>
-      </Stack>
-      <Stack direction="horizontal" gap={3}>
-        <InputGroup>
-          <InputGroup.Text>密碼</InputGroup.Text>
-          <Form.Control
-            isInvalid={password === ""}
+      </div>
+      <div className="flex gap-3">
+        <InputGroup label="密碼">
+          <Input
+            aria-label="密碼"
+            invalid={password === ""}
             type="password"
             onChange={(e) => setPassword(e.target.value)}
           />
         </InputGroup>
-      </Stack>
-      <Stack direction="horizontal" gap={3}>
-        <InputGroup>
-          <InputGroup.Text>角色</InputGroup.Text>
-          <Form.Select
+      </div>
+      <div className="flex gap-3">
+        <InputGroup label="角色">
+          <Select
+            aria-label="角色"
             value={roleId}
             onChange={(e) => setRoleId(e.target.value)}
           >
@@ -112,11 +109,11 @@ export const Create = () => {
                 {role.name}
               </option>
             ))}
-          </Form.Select>
+          </Select>
         </InputGroup>
-      </Stack>
-      <Stack direction="horizontal" gap={3} className="mt-3">
-        <div className="flex-grow-1" />
+      </div>
+      <div className="mt-3 flex gap-3">
+        <div className="grow" />
         <Button
           variant="primary"
           disabled={!isValidPayload}
@@ -127,7 +124,7 @@ export const Create = () => {
         <Button variant="outline-warning" onClick={() => navigate("/accounts")}>
           取消
         </Button>
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 };

@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { Table, Button } from "react-bootstrap";
+import { Button, Table } from "../ui";
 import { RoleData } from "./Interfaces";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context";
@@ -18,7 +18,7 @@ const RoleTable = ({ roles, onDeleteRole }: RoleTableProps) => {
 
   return (
     <div>
-      <Table striped bordered hover>
+      <Table hover>
         <thead>
           <tr>
             <th>ID</th>

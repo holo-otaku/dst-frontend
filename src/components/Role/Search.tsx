@@ -1,9 +1,7 @@
 import { useEffect } from "react";
-import { Stack } from "react-bootstrap";
 import useAxios from "axios-hooks";
 import { RoleResponse } from "./Interfaces";
 import Backdrop from "../Backdrop/Backdrop";
-import RingLoader from "react-spinners/RingLoader";
 import RoleTable from "./Table";
 import { usePaginate } from "../../hooks";
 import { Pagination } from "../Pagination";
@@ -58,14 +56,12 @@ export const Search = () => {
   };
 
   return (
-    <Stack>
-      <Backdrop show={pageLoading || deleteLoading}>
-        <RingLoader color="#36d7b7" />
-      </Backdrop>
+    <div className="flex flex-col">
+      <Backdrop show={pageLoading || deleteLoading} />
       {roleResponse && (
         <RoleTable roles={roleResponse.data} onDeleteRole={handleDeleteRole} />
       )}
-      <Stack direction="horizontal" className="justify-content-center">
+      <div>
         <Pagination
           {...{
             currentPage,
@@ -73,7 +69,7 @@ export const Search = () => {
             ...PaginateAction,
           }}
         />
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 };
