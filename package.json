@@ -60,11 +60,14 @@
     "tailwindcss": "^4.2.0",
     "typescript": "^5.9.3",
     "vite": "^7.3.1",
-    "vitest": "3.2.4"
+    "vitest": "^4.1.12"
   },
   "config": {
     "commitizen": {
       "path": "./node_modules/cz-conventional-changelog"
     }
+  },
+  "resolutions": {
+    "vitest/vite": "^7.3.8"
   }
 }
