@@ -74,7 +74,7 @@ export const Create = () => {
         <InputGroup label="名稱">
           <Input
             aria-label="名稱"
-            invalid={rolename === ""}
+            required
             value={rolename}
             onChange={(e) => setRolename(e.target.value)}
           />
@@ -96,7 +96,7 @@ export const Create = () => {
         >
           新增
         </Button>
-        <Button variant="outline-warning" onClick={() => navigate("/roles")}>
+        <Button variant="outline-secondary" onClick={() => navigate("/roles")}>
           取消
         </Button>
       </div>

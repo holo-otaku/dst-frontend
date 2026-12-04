@@ -78,7 +78,7 @@ export const Edit = () => {
         <InputGroup label="名稱">
           <Input
             aria-label="名稱"
-            invalid={username === ""}
+            required
             value={username}
             onChange={(e) => setUsername(e.target.value)}
           />
@@ -119,7 +119,10 @@ export const Edit = () => {
         >
           更新
         </Button>
-        <Button variant="outline-warning" onClick={() => navigate("/accounts")}>
+        <Button
+          variant="outline-secondary"
+          onClick={() => navigate("/accounts")}
+        >
           取消
         </Button>
       </div>

@@ -191,7 +191,7 @@ test.describe("系列", () => {
     await expect(submit).toBeEnabled();
 
     await fieldRow(page, 1).getByLabel("欄位名稱").fill("長度(mm)");
-    await fieldRow(page, 0).getByLabel("Erp欄位").check();
+    await fieldRow(page, 0).getByLabel("ERP欄位").check();
     await page.getByRole("button", { name: "新增欄位" }).click();
     await fieldRow(page, 3).getByLabel("欄位名稱").fill("備註");
 

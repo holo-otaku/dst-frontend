@@ -29,6 +29,7 @@ const AccountTable = ({
             <th>ID</th>
             <th>角色</th>
             <th>使用者名稱</th>
+            <th>狀態</th>
             <th>操作</th>
           </tr>
         </thead>
@@ -41,42 +42,31 @@ const AccountTable = ({
               <td>{account.id}</td>
               <td>{account.role}</td>
               <td>{account.userName}</td>
+              <td className={account.isDisabled ? "text-gray-500" : ""}>
+                {account.isDisabled ? "已停用" : "啟用中"}
+              </td>
               <td>
-                {account.isDisabled ? (
-                  <Button
-                    {...{
-                      variant: deletable ? "success" : "secondary",
-                      disabled: !deletable,
-                    }}
-                    size="sm"
-                    className="mx-1"
-                    onClick={() => onEnableAccount(account.id)}
-                  >
-                    啟用
-                  </Button>
-                ) : (
-                  <Button
-                    {...{
-                      variant: deletable ? "danger" : "secondary",
-                      disabled: !deletable,
-                    }}
-                    size="sm"
-                    className="mx-1"
-                    onClick={() => onDeleteAccount(account.id)}
-                  >
-                    停用
-                  </Button>
-                )}
                 <Button
-                  {...{
-                    variant: editable ? "primary" : "secondary",
-                    disabled: !editable,
-                  }}
+                  variant={editable ? "primary" : "secondary"}
+                  disabled={!editable}
                   size="sm"
                   className="mx-1"
                   onClick={() => navigate(`${account.id}/edit`)}
                 >
                   編輯
+                </Button>
+                <Button
+                  variant="outline-secondary"
+                  disabled={!deletable}
+                  size="sm"
+                  className="mx-1"
+                  onClick={() =>
+                    account.isDisabled
+                      ? onEnableAccount(account.id)
+                      : onDeleteAccount(account.id)
+                  }
+                >
+                  {account.isDisabled ? "啟用" : "停用"}
                 </Button>
               </td>
             </tr>
