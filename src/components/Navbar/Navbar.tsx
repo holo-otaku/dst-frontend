@@ -126,6 +126,8 @@ const MyNavbar: React.FC = () => {
                       type="button"
                       className={`${linkClass} after:ml-1 after:content-['▾']`}
                       aria-expanded={openMenu === navItem.title}
+                      aria-haspopup="true"
+                      aria-controls={`nav-menu-${navItem.permission}`}
                       onClick={() =>
                         setOpenMenu((m) =>
                           m === navItem.title ? null : navItem.title
@@ -135,7 +137,10 @@ const MyNavbar: React.FC = () => {
                       {navItem.title}
                     </button>
                     {openMenu === navItem.title && (
-                      <ul className="z-40 min-w-40 rounded-md border border-gray-200 bg-white py-1 shadow-lg lg:absolute lg:left-0 lg:mt-1 dark:border-gray-700 dark:bg-gray-800">
+                      <ul
+                        id={`nav-menu-${navItem.permission}`}
+                        className="z-40 min-w-40 rounded-md border border-gray-200 bg-white py-1 shadow-lg lg:absolute lg:left-0 lg:mt-1 dark:border-gray-700 dark:bg-gray-800"
+                      >
                         {navItem.children
                           .filter((child) =>
                             permissions.includes(child.permission)

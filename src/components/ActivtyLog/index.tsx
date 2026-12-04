@@ -1,9 +1,8 @@
-import { Page, tableClass } from "../ui";
+import { Page, Table } from "../ui";
 import useAxios from "axios-hooks";
 import { useEffect } from "react";
 import { IActivityLogResponse } from "./Interface";
 import Backdrop from "../Backdrop/Backdrop";
-import { HashLoader } from "react-spinners";
 import { get } from "lodash";
 import { usePaginate } from "../../hooks";
 import { Pagination } from "../Pagination";
@@ -42,11 +41,7 @@ const ActivityLog = () => {
 
   return (
     <Page>
-      {loading && (
-        <Backdrop show={loading}>
-          <HashLoader color="#36d7b7" />
-        </Backdrop>
-      )}
+      {loading && <Backdrop show={loading} />}
       <LogTable data={logs} />
       <div>
         <Pagination
@@ -66,7 +61,7 @@ interface ILogTableProps {
 }
 
 const LogTable = ({ data }: ILogTableProps) => (
-  <table className={tableClass()}>
+  <Table>
     <thead>
       <tr>
         <th>路徑</th>
@@ -96,7 +91,7 @@ const LogTable = ({ data }: ILogTableProps) => (
         </tr>
       ))}
     </tbody>
-  </table>
+  </Table>
 );
 
 export default ActivityLog;

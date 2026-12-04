@@ -10,7 +10,7 @@ export interface PaginationProps {
 
 const item =
   "flex min-w-9 items-center justify-center border border-gray-300 px-3 py-1.5 dark:border-gray-600";
-const button = `${item} text-primary hover:bg-gray-100 dark:hover:bg-gray-700`;
+const button = `${item} text-primary hover:bg-gray-100 dark:text-violet-300 dark:hover:bg-gray-700`;
 
 const MyPagination = ({
   currentPage,

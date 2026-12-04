@@ -1,4 +1,4 @@
-import { Button, tableClass } from "../ui";
+import { Button, Table } from "../ui";
 import { UserData } from "./Interfaces";
 import { useNavigate } from "react-router-dom";
 import { useContext } from "react";
@@ -23,7 +23,7 @@ const AccountTable = ({
 
   return (
     <div>
-      <table className={tableClass(true)}>
+      <Table hover>
         <thead>
           <tr>
             <th>ID</th>
@@ -82,7 +82,7 @@ const AccountTable = ({
             </tr>
           ))}
         </tbody>
-      </table>
+      </Table>
     </div>
   );
 };

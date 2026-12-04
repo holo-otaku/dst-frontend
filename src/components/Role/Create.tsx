@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { Button, Input, InputGroup } from "../ui";
 import useAxios from "axios-hooks";
-import { ScaleLoader } from "react-spinners";
 import { useNavigate } from "react-router-dom";
 import Backdrop from "../Backdrop/Backdrop";
 import {
@@ -70,9 +69,7 @@ export const Create = () => {
 
   return (
     <div className="flex flex-col gap-2">
-      <Backdrop show={permissionLoading || addLoading}>
-        <ScaleLoader color="#36d7b7" />
-      </Backdrop>
+      <Backdrop show={permissionLoading || addLoading} />
       <div className="flex gap-3">
         <InputGroup label="名稱">
           <Input

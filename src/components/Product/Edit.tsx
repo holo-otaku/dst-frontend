@@ -7,7 +7,6 @@ import {
 } from "../Series/Interfaces";
 import useAxios from "axios-hooks";
 import Backdrop from "../Backdrop/Backdrop";
-import RingLoader from "react-spinners/RingLoader";
 import { get } from "lodash";
 import { useState, useEffect, useContext, useMemo } from "react";
 import {
@@ -228,9 +227,7 @@ export const Edit = () => {
 
   return (
     <div className="flex flex-col">
-      <Backdrop show={pageLoading}>
-        <RingLoader color="#36d7b7" />
-      </Backdrop>
+      <Backdrop show={pageLoading} />
       <div className="mb-1 flex items-center gap-1">
         <Button
           variant={isDeleted ? "success" : "danger"}

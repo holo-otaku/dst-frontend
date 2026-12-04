@@ -10,6 +10,9 @@
   --pt-border: #e2e8f0;
   --pt-hover: #f1f5f9;
   --pt-selected: #dbeafe;
+  --pt-header-bg: #ffffff;
+  --pt-id: #2563eb;
+  --pt-erp-bg: #dbeafe;
 
   /* Typography */
   --pt-font: "Fira Sans", sans-serif;
@@ -32,6 +35,9 @@
   --pt-border: #334155;
   --pt-hover: #334155;
   --pt-selected: #1d4ed8;
+  --pt-header-bg: #0f172a;
+  --pt-id: #93c5fd;
+  --pt-erp-bg: #1e3a5f;
 }
 
 /* Container Styling */

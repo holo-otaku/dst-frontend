@@ -4,7 +4,7 @@ import {
   SeriesField,
   SeriesFieldDataType,
 } from "../Series/Interfaces";
-import { Button, Input, Switch, controlClass, tableClass } from "../ui";
+import { Button, Input, Switch, controlClass, Table } from "../ui";
 import { ProductAttributePayload } from "./Interface";
 import moment from "moment";
 import { useState, useEffect, useRef } from "react";
@@ -24,7 +24,7 @@ const FormTable = ({
   seriesDetail,
 }: FormTableProps) => {
   return (
-    <table className={tableClass(true)}>
+    <Table hover>
       <thead>
         <tr>
           <th>欄位名稱</th>
@@ -53,7 +53,7 @@ const FormTable = ({
           );
         })}
       </tbody>
-    </table>
+    </Table>
   );
 };
 

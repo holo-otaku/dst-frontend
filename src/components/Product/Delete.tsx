@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Button, ModalContent } from "../ui";
 import { useNavigate, useParams } from "react-router-dom";
 import Backdrop from "../Backdrop/Backdrop";
-import RingLoader from "react-spinners/RingLoader";
 import useDeleteProduct from "../../hooks/useDeleteProduct";
 
 export const Delete = () => {
@@ -24,9 +23,7 @@ export const Delete = () => {
 
   return (
     <div className="mx-auto mt-4 w-full max-w-lg rounded-lg border border-gray-200 shadow-sm dark:border-gray-700">
-      <Backdrop show={loading}>
-        <RingLoader color="#36d7b7" />
-      </Backdrop>
+      <Backdrop show={loading} />
       <ModalContent
         onHide={() => navigate(-1)}
         title="確定刪除此產品?"

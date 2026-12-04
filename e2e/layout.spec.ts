@@ -41,12 +41,13 @@ test.describe("登入", () => {
     await mockApi(page, {
       "POST /login": reply(401, { code: 401, msg: "帳號或密碼錯誤" }),
     });
-    const dialogs = handleDialogs(page);
     await page.goto("/login");
     await page.getByLabel("使用者名稱").fill("admin");
     await page.getByLabel("密碼").fill("bad");
     await page.getByRole("button", { name: "登入" }).click();
-    await expect.poll(() => dialogs).toContain("登入失敗: 帳號或密碼錯誤");
+    await expect(page.getByRole("alert")).toHaveText(
+      "登入失敗: 帳號或密碼錯誤"
+    );
     await expect(page).toHaveURL(/\/login$/);
   });
 });

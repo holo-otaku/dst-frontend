@@ -1,27 +1,14 @@
-import { ReactNode } from "react";
+import RingLoader from "react-spinners/RingLoader";
 
-interface BackdropProps {
-  show: boolean;
-  children: ReactNode;
-}
-
-const Backdrop = ({ show, children }: BackdropProps) =>
+/** 全頁載入遮罩；整個 app 共用同一個 spinner。 */
+const Backdrop = ({ show }: { show: boolean }) =>
   show && (
     <div
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100%",
-        height: "100%",
-        backgroundColor: "rgba(0, 0, 0, 0.2)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        zIndex: 9999,
-      }}
+      role="status"
+      aria-label="載入中"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/20"
     >
-      {children}
+      <RingLoader color="var(--color-primary)" />
     </div>
   );
 

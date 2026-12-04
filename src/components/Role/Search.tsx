@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import useAxios from "axios-hooks";
 import { RoleResponse } from "./Interfaces";
 import Backdrop from "../Backdrop/Backdrop";
-import RingLoader from "react-spinners/RingLoader";
 import RoleTable from "./Table";
 import { usePaginate } from "../../hooks";
 import { Pagination } from "../Pagination";
@@ -58,9 +57,7 @@ export const Search = () => {
 
   return (
     <div className="flex flex-col">
-      <Backdrop show={pageLoading || deleteLoading}>
-        <RingLoader color="#36d7b7" />
-      </Backdrop>
+      <Backdrop show={pageLoading || deleteLoading} />
       {roleResponse && (
         <RoleTable roles={roleResponse.data} onDeleteRole={handleDeleteRole} />
       )}

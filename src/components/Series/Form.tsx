@@ -1,4 +1,4 @@
-import { Button, Input, Select, Switch, tableClass } from "../ui";
+import { Button, Input, Select, Switch, Table } from "../ui";
 import { SeriesField, SeriesFieldDataType, SeriesFieldKey } from "./Interfaces";
 import { BiMinus } from "react-icons/bi";
 import { AiOutlineCaretUp, AiOutlineCaretDown } from "react-icons/ai";
@@ -91,7 +91,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
   };
 
   return (
-    <table className={tableClass()}>
+    <Table>
       <thead>
         <tr className="text-center">
           <th>調整</th>
@@ -226,7 +226,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
           </tr>
         ))}
       </tbody>
-    </table>
+    </Table>
   );
 };
 

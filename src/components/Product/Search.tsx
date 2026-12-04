@@ -3,7 +3,6 @@ import { Button, Select } from "../ui";
 import useAxios, { RefetchFunction } from "axios-hooks";
 import { SeriesResponse } from "../Series/Interfaces";
 import Backdrop from "../Backdrop/Backdrop";
-import RingLoader from "react-spinners/RingLoader";
 import { Pagination } from "../Pagination";
 import { get } from "lodash";
 import {
@@ -184,9 +183,7 @@ export const Search = () => {
 
   return (
     <div className="flex flex-col gap-2">
-      <Backdrop show={pageLoading}>
-        <RingLoader color="#36d7b7" />
-      </Backdrop>
+      <Backdrop show={pageLoading} />
       <Bar
         series={get(seriesResponse, "data", [])}
         {...{

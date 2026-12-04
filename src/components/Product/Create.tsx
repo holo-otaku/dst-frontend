@@ -3,7 +3,6 @@ import FormTable from "./FormTable";
 import { SeriesDetailResponse, SeriesResponse } from "../Series/Interfaces";
 import useAxios from "axios-hooks";
 import Backdrop from "../Backdrop/Backdrop";
-import RingLoader from "react-spinners/RingLoader";
 import { get } from "lodash";
 import { useState, useEffect, useContext } from "react";
 import { ProductAttributePayload, ProductPayload } from "./Interface";
@@ -113,9 +112,7 @@ export const Create = () => {
 
   return (
     <div className="flex flex-col">
-      <Backdrop show={pageLoading}>
-        <RingLoader color="#36d7b7" />
-      </Backdrop>
+      <Backdrop show={pageLoading} />
       <Modal
         show={saveSuccess}
         title="新增成功"

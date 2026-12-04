@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import useAxios from "axios-hooks";
 import { AccountResponse } from "./Interfaces";
 import Backdrop from "../Backdrop/Backdrop";
-import RingLoader from "react-spinners/RingLoader";
 import AccountTable from "./Table";
 import { usePaginate } from "../../hooks";
 import { Pagination } from "../Pagination";
@@ -96,9 +95,7 @@ export const Search = () => {
 
   return (
     <div className="flex flex-col">
-      <Backdrop show={pageLoading || updateLoading}>
-        <RingLoader color="#36d7b7" />
-      </Backdrop>
+      <Backdrop show={pageLoading || updateLoading} />
       {accountResponse && (
         <AccountTable
           accounts={accountResponse.data}

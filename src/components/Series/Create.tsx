@@ -5,7 +5,6 @@ import { Button, Input, InputGroup } from "../ui";
 import { IoAddOutline } from "react-icons/io5";
 import useAxios from "axios-hooks";
 import Backdrop from "../Backdrop/Backdrop";
-import { ScaleLoader } from "react-spinners";
 import { useNavigate } from "react-router-dom";
 import { AxiosError } from "axios";
 
@@ -110,9 +109,7 @@ export const Create = () => {
 
   return (
     <div className="flex flex-col gap-2">
-      <Backdrop show={createLoading}>
-        <ScaleLoader color="#36d7b7" />
-      </Backdrop>
+      <Backdrop show={createLoading} />
       <div className="flex gap-3">
         <InputGroup label="系列">
           <Input

@@ -1,4 +1,4 @@
-import { Button, tableClass } from "../ui";
+import { Button, Table } from "../ui";
 import { SeriesData } from "./Interfaces";
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
@@ -36,7 +36,7 @@ export const SeriesTable = ({ data, handleDelete }: SeriesTableProps) => {
   return (
     <div>
       <div>
-        <table className={tableClass()}>
+        <Table>
           <thead>
             <tr>
               <th>名稱</th>
@@ -82,7 +82,7 @@ export const SeriesTable = ({ data, handleDelete }: SeriesTableProps) => {
                 </tr>
               ))}
           </tbody>
-        </table>
+        </Table>
       </div>
       <div>
         <ConfirmDeleteModal

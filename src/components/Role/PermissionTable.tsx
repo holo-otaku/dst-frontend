@@ -1,4 +1,4 @@
-import { tableClass } from "../ui";
+import { Table } from "../ui";
 import React from "react";
 import { PermissionData } from "./Interfaces";
 
@@ -59,7 +59,7 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
   };
 
   return (
-    <table className={tableClass()}>
+    <Table>
       <thead>
         <tr>
           <th style={{ width: "30%" }}>大功能</th>
@@ -84,16 +84,13 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
               </label>
             </td>
             <td>
-              <div style={{ display: "flex", flexWrap: "wrap" }}>
+              <div className="flex flex-wrap gap-y-1">
                 {groupedPermissions[category].map((permission, subIndex) => (
                   <React.Fragment key={permission.id}>
                     {subIndex > 0 && (
-                      <div
-                        style={{
-                          borderRight: "1px solid #ccc",
-                          margin: "0 5px",
-                          height: "100%",
-                        }}
+                      <span
+                        aria-hidden
+                        className="mx-1.5 w-px self-stretch bg-gray-300 dark:bg-gray-600"
                       />
                     )}
                     <label className="inline-flex items-center gap-2">
@@ -113,7 +110,7 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
           </tr>
         ))}
       </tbody>
-    </table>
+    </Table>
   );
 };
 

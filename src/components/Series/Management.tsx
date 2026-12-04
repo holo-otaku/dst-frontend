@@ -1,9 +1,7 @@
 import { useEffect } from "react";
 import { SeriesTable } from "./Table";
-import { Controls } from "./Controls";
 import useAxios from "axios-hooks";
 import Backdrop from "../Backdrop/Backdrop";
-import RingLoader from "react-spinners/RingLoader";
 import { SeriesResponse } from "./Interfaces";
 import { Pagination } from "../Pagination";
 import { usePaginate } from "../../hooks";
@@ -56,10 +54,7 @@ export const Management = () => {
 
   return (
     <div className="flex flex-col gap-2">
-      <Backdrop show={pageLoading}>
-        <RingLoader color="#36d7b7" />
-      </Backdrop>
-      <Controls />
+      <Backdrop show={pageLoading} />
       {data && <SeriesTable data={data.data} handleDelete={handleDelete} />}
       <div>
         <Pagination

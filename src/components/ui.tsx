@@ -21,7 +21,7 @@ const variants = {
   warning: "bg-amber-400 text-gray-900 hover:bg-amber-500",
   info: "bg-cyan-500 text-gray-900 hover:bg-cyan-600",
   "outline-warning":
-    "border border-amber-400 text-amber-500 hover:bg-amber-400 hover:text-gray-900",
+    "border border-amber-500 text-amber-700 hover:bg-amber-400 hover:text-gray-900 dark:text-amber-400",
   "outline-danger":
     "border border-red-600 text-red-600 hover:bg-red-600 hover:text-white",
   "outline-secondary":
@@ -128,9 +128,9 @@ export const Switch = ({
     type="checkbox"
     role="switch"
     className={cx(
-      "relative h-5 w-9 cursor-pointer appearance-none rounded-full border border-gray-300 bg-gray-200 transition-colors",
-      "after:absolute after:top-0.5 after:left-0.5 after:h-3.5 after:w-3.5 after:rounded-full after:bg-white after:shadow after:transition-transform",
-      "checked:border-primary checked:bg-primary checked:after:translate-x-4",
+      "relative h-6 w-11 cursor-pointer appearance-none rounded-full border border-gray-300 bg-gray-200 transition-colors",
+      "after:absolute after:top-0.5 after:left-0.5 after:h-4.5 after:w-4.5 after:rounded-full after:bg-white after:shadow after:transition-transform",
+      "checked:border-primary checked:bg-primary checked:after:translate-x-5",
       "disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-600 dark:bg-gray-700",
       className
     )}
@@ -148,6 +148,19 @@ export const tableClass = (hover = false) =>
     hover &&
       "[&_tbody_tr:hover]:bg-gray-100 dark:[&_tbody_tr:hover]:bg-gray-700/60"
   );
+
+/** 表格外包一層可橫向捲動的容器，窄螢幕不會撐破頁面。 */
+export const Table = ({
+  hover,
+  children,
+}: {
+  hover?: boolean;
+  children: ReactNode;
+}) => (
+  <div className="overflow-x-auto">
+    <table className={tableClass(hover)}>{children}</table>
+  </div>
+);
 
 export const Alert = ({ children }: { children: ReactNode }) => (
   <div
@@ -216,7 +229,7 @@ export const ModalContent = ({
           type="button"
           aria-label="Close"
           onClick={onHide}
-          className="text-2xl leading-none text-gray-500 hover:text-gray-900 dark:hover:text-gray-100"
+          className="-m-2 p-2 text-2xl leading-none text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100"
         >
           ×
         </button>

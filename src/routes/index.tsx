@@ -51,7 +51,9 @@ const Layout = () => {
     <>
       <MyNavbar />
       <MyBreadcrumb />
-      <Outlet />
+      <main>
+        <Outlet />
+      </main>
     </>
   );
 };
