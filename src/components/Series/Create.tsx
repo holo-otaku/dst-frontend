@@ -114,7 +114,7 @@ export const Create = () => {
         <InputGroup label="系列">
           <Input
             aria-label="系列"
-            invalid={name === ""}
+            required
             onChange={(e) => setName(e.target.value)}
           />
         </InputGroup>
@@ -141,7 +141,7 @@ export const Create = () => {
           完成
         </Button>
         <Button
-          variant="outline-warning"
+          variant="outline-secondary"
           onClick={() => {
             navigate("/series");
           }}

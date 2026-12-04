@@ -17,7 +17,7 @@ interface NavTreeItem {
 
 const NavTree: NavTreeItem[] = [
   {
-    title: "人員",
+    title: "帳號",
     permission: "user.read",
     children: [
       { title: "查詢", path: "/accounts", permission: "user.read" },

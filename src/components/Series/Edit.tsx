@@ -171,7 +171,7 @@ export const Edit = () => {
         <InputGroup label="系列">
           <Input
             aria-label="系列"
-            invalid={name === ""}
+            required
             defaultValue={name}
             onChange={(e) => setName(e.target.value)}
           />
@@ -199,7 +199,7 @@ export const Edit = () => {
           完成
         </Button>
         <Button
-          variant="outline-warning"
+          variant="outline-secondary"
           onClick={() => {
             navigate("/series");
           }}
