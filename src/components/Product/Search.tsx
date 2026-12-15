@@ -497,8 +497,8 @@ const Bar = ({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-2">
           <Select
             aria-label="系列"
             className="w-auto!"
@@ -573,7 +573,7 @@ const ControlBar = ({ handleSearch, handleClear }: ControlBarProps) => {
         搜尋
       </Button>
 
-      <Button type="reset" onClick={handleClear}>
+      <Button type="reset" variant="outline-secondary" onClick={handleClear}>
         清空
       </Button>
     </div>

@@ -129,7 +129,9 @@ test.describe("產品查詢", () => {
     await expect(
       page.getByRole("columnheader", { name: "庫存" })
     ).toBeVisible();
-    await expect(page.getByText("True").first()).toBeVisible();
+    await expect(
+      page.locator(".ag-cell", { hasText: /^是$/ }).first()
+    ).toBeVisible();
   });
 
   test("各種篩選條件送出正確的 filters", async ({ page }) => {

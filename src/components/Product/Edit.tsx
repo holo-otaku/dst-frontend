@@ -294,7 +294,7 @@ export const Edit = () => {
         </Button>
 
         <Button
-          variant="secondary"
+          variant="outline-secondary"
           onClick={() => {
             navigate("/products");
           }}

@@ -33,26 +33,22 @@ const RoleTable = ({ roles, onDeleteRole }: RoleTableProps) => {
               <td>{role.name}</td>
               <td>
                 <Button
-                  {...{
-                    variant: deletable ? "danger" : "secondary",
-                    disabled: !deletable,
-                  }}
-                  size="sm"
-                  className="mx-1"
-                  onClick={() => onDeleteRole(role.id)}
-                >
-                  刪除
-                </Button>
-                <Button
-                  {...{
-                    variant: editable ? "warning" : "secondary",
-                    disabled: !editable,
-                  }}
+                  variant={editable ? "primary" : "secondary"}
+                  disabled={!editable}
                   size="sm"
                   className="mx-1"
                   onClick={() => navigate(`${role.id}/edit`)}
                 >
                   編輯
+                </Button>
+                <Button
+                  variant={deletable ? "outline-danger" : "secondary"}
+                  disabled={!deletable}
+                  size="sm"
+                  className="mx-1"
+                  onClick={() => onDeleteRole(role.id)}
+                >
+                  刪除
                 </Button>
               </td>
             </tr>

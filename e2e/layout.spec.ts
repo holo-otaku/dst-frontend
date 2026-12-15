@@ -65,7 +65,7 @@ test.describe("版面", () => {
     await expect(page.getByRole("button", { name: "角色" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "產品" })).toHaveCount(0);
 
-    await page.getByRole("button", { name: "人員" }).click();
+    await page.getByRole("button", { name: "帳號" }).click();
     await expect(page.getByRole("link", { name: "新增" })).toHaveCount(0);
     await page.getByRole("link", { name: "查詢" }).click();
     await expect(page).toHaveURL(/\/accounts$/);

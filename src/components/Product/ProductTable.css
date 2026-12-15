@@ -135,7 +135,7 @@
 /* Row Styling */
 .product-table-container .ag-row {
   cursor: pointer;
-  min-height: 88px;
+  min-height: var(--pt-row-height);
   transition:
     background-color var(--pt-transition),
     box-shadow var(--pt-transition);

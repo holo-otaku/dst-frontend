@@ -9,6 +9,7 @@ import React, {
   useRef,
 } from "react";
 import useAxios from "axios-hooks";
+import { TbPin, TbPinnedOff } from "react-icons/tb";
 import {
   ModuleRegistry,
   AllCommunityModule,
@@ -92,6 +93,12 @@ const ProductTable = ({
     []
   );
 
+  // 只有含圖片時才需要放得下縮圖的高列，其餘用緊湊列高
+  const hasPicture = products.some((p) =>
+    p.attributes?.some((a) => a.dataType === "picture" && a.value)
+  );
+  const rowHeight = hasPicture ? 88 : 44;
+
   // 顏色走 ProductTable.css 的 --pt-* 變數，深淺色由 CSS 切換
   const customTheme = useMemo(
     () =>
@@ -105,13 +112,13 @@ const ProductTable = ({
         selectedRowBackgroundColor: "var(--pt-selected)",
         fontFamily: '"Fira Sans", sans-serif',
         fontSize: 14,
-        rowHeight: 88,
+        rowHeight,
         headerHeight: 48,
         cellHorizontalPadding: 16,
         checkboxCheckedShapeColor: "var(--pt-secondary)",
         borderRadius: 8,
       }),
-    []
+    [rowHeight]
   );
 
   useEffect(() => {
@@ -181,7 +188,7 @@ const ProductTable = ({
 
       switch (dataType) {
         case "boolean":
-          return value ? "True" : "False";
+          return value ? "是" : "否";
         case "picture":
           if (value && typeof value === "string") {
             const productName = getProductName();
@@ -457,7 +464,13 @@ const ProductTable = ({
   return (
     <div
       className="product-table-container"
-      style={{ height: maxHeight, width: "100%" }}
+      style={
+        {
+          height: maxHeight,
+          width: "100%",
+          "--pt-row-height": `${rowHeight}px`,
+        } as React.CSSProperties
+      }
       onContextMenu={(ev) => {
         lastContextMenuPos.current = { x: ev.clientX, y: ev.clientY };
         const target = ev.target as HTMLElement;
@@ -525,8 +538,10 @@ const ProductTable = ({
               setHeaderMenu(null);
             }}
           >
-            <span className="col-header-context-menu__icon">📌</span>
-            {headerMenu.isPinned ? "Unpin Column" : "Pin Left"}
+            <span className="col-header-context-menu__icon">
+              {headerMenu.isPinned ? <TbPinnedOff /> : <TbPin />}
+            </span>
+            {headerMenu.isPinned ? "取消釘選" : "釘選到左側"}
           </button>
         </div>
       )}

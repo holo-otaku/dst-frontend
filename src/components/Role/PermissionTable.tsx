@@ -2,6 +2,24 @@ import { Table } from "../ui";
 import React from "react";
 import { PermissionData } from "./Interfaces";
 
+// 權限 key 的顯示名稱；沒列到的照原 key 顯示
+const CATEGORY_LABELS: Record<string, string> = {
+  user: "帳號",
+  role: "角色",
+  series: "系列",
+  product: "產品",
+  archive: "封存",
+  "limit-field": "限制欄位",
+  log: "操作記錄",
+  export: "匯出",
+};
+const ACTION_LABELS: Record<string, string> = {
+  read: "查看",
+  create: "新增",
+  edit: "編輯",
+  delete: "刪除",
+};
+
 interface PermissionTableProps {
   permissions: PermissionData[];
   rolePermissionIds: number[];
@@ -74,13 +92,12 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
                 <input
                   type="checkbox"
                   className="accent-primary h-4 w-4"
-                  aria-label={category}
                   checked={groupedPermissions[category].every((permission) =>
                     rolePermissionIds.includes(permission.id)
                   )}
                   onChange={() => handleSelectCategory(category)}
                 />
-                {category}
+                {CATEGORY_LABELS[category] ?? category}
               </label>
             </td>
             <td>
@@ -97,11 +114,12 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
                       <input
                         type="checkbox"
                         className="accent-primary h-4 w-4"
-                        aria-label={permission.name}
+                        aria-label={`${CATEGORY_LABELS[category] ?? category} ${ACTION_LABELS[permission.name.split(".")[1]] ?? permission.name.split(".")[1]}`}
                         checked={rolePermissionIds.includes(permission.id)}
                         onChange={() => handlePermissionChange(permission.id)}
                       />
-                      {permission.name.split(".")[1]}
+                      {ACTION_LABELS[permission.name.split(".")[1]] ??
+                        permission.name.split(".")[1]}
                     </label>
                   </React.Fragment>
                 ))}

@@ -100,7 +100,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
           <th>資料類型</th>
           <th>篩選條件</th>
           <th>必填</th>
-          <th>Erp欄位</th>
+          <th>ERP欄位</th>
           <th>限制讀取</th>
           <th>操作</th>
         </tr>
@@ -144,7 +144,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
               <Input
                 aria-label="欄位名稱"
                 value={field.name}
-                invalid={field.name === ""}
+                required
                 onChange={(e) =>
                   handleEdit(index, SeriesFieldKey.name, e.target.value)
                 }
@@ -189,7 +189,7 @@ const SeriesForm = ({ fields, setFields }: SeriesFormProps) => {
             </td>
             <td className="text-center align-middle">
               <Switch
-                aria-label="Erp欄位"
+                aria-label="ERP欄位"
                 checked={field.searchErp}
                 onChange={(e) =>
                   handleEdit(index, SeriesFieldKey.searchErp, e.target.checked)

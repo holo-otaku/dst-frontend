@@ -77,8 +77,8 @@ export default [
           {
             path: "/series",
             element: <Management />,
-            breadcrumb: "管理",
-            handle: { crumb: "管理" },
+            breadcrumb: "查詢",
+            handle: { crumb: "查詢" },
           },
           {
             path: "/series/create",
@@ -100,7 +100,7 @@ export default [
           {
             path: "/products",
             element: <ProductSearch />,
-            handle: { crumb: "管理" },
+            handle: { crumb: "查詢" },
           },
           {
             path: "/products/create",
@@ -127,7 +127,7 @@ export default [
           {
             path: "/accounts",
             element: <AccountSearch />,
-            handle: { crumb: "管理" },
+            handle: { crumb: "查詢" },
           },
           {
             path: "/accounts/create",
@@ -149,7 +149,7 @@ export default [
           {
             path: "/roles",
             element: <RoleSearch />,
-            handle: { crumb: "管理" },
+            handle: { crumb: "查詢" },
           },
           {
             path: "/roles/create",
@@ -166,7 +166,7 @@ export default [
       {
         path: "/activity-log",
         element: <ActivityLog />,
-        handle: { crumb: "活動紀錄" },
+        handle: { crumb: "操作記錄" },
       },
       {
         path: "*",

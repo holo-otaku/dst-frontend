@@ -20,8 +20,6 @@ const variants = {
   danger: "bg-red-600 text-white hover:bg-red-700",
   warning: "bg-amber-400 text-gray-900 hover:bg-amber-500",
   info: "bg-cyan-500 text-gray-900 hover:bg-cyan-600",
-  "outline-warning":
-    "border border-amber-500 text-amber-700 hover:bg-amber-400 hover:text-gray-900 dark:text-amber-400",
   "outline-danger":
     "border border-red-600 text-red-600 hover:bg-red-600 hover:text-white",
   "outline-secondary":
@@ -63,6 +61,8 @@ export const controlClass = (invalid?: boolean, className?: string) =>
     "focus:ring-primary/30 focus:border-primary focus:ring-4 focus:outline-none",
     "disabled:bg-gray-100 disabled:text-gray-500 dark:disabled:bg-gray-700",
     invalid ? "border-red-600" : "border-gray-300 dark:border-gray-600",
+    // required 欄位：使用者動過之後才顯示錯誤（:user-invalid），一進頁面不會整片紅
+    "user-invalid:border-red-600",
     className
   );
 
@@ -200,6 +200,12 @@ export const Modal = ({
       onCancel={(e) => {
         e.preventDefault();
         onHide?.();
+      }}
+      // Chrome 連按 Esc 時 cancel 擋不住；被原生關掉而 show 仍為 true 就交給 onHide，沒有就重新打開
+      onClose={() => {
+        if (!show) return;
+        if (onHide) onHide();
+        else ref.current?.showModal();
       }}
       className="m-auto w-full max-w-lg rounded-lg bg-white p-0 text-gray-900 shadow-xl backdrop:bg-black/50 dark:bg-gray-800 dark:text-gray-100"
     >

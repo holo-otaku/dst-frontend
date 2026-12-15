@@ -68,17 +68,17 @@ test.describe("角色", () => {
     await page.getByLabel("名稱").fill("editor");
     await expect(submit).toBeDisabled();
 
-    await page.getByRole("checkbox", { name: "user", exact: true }).check();
+    await page.getByRole("checkbox", { name: "帳號", exact: true }).check();
     await expect(
-      page.getByRole("checkbox", { name: "user.read" })
+      page.getByRole("checkbox", { name: "帳號 查看" })
     ).toBeChecked();
     await expect(
-      page.getByRole("checkbox", { name: "user.create" })
+      page.getByRole("checkbox", { name: "帳號 新增" })
     ).toBeChecked();
-    await page.getByRole("checkbox", { name: "role.read" }).check();
-    await page.getByRole("checkbox", { name: "user.create" }).uncheck();
+    await page.getByRole("checkbox", { name: "角色 查看" }).check();
+    await page.getByRole("checkbox", { name: "帳號 新增" }).uncheck();
     await expect(
-      page.getByRole("checkbox", { name: "user", exact: true })
+      page.getByRole("checkbox", { name: "帳號", exact: true })
     ).not.toBeChecked();
 
     await submit.click();
@@ -105,13 +105,13 @@ test.describe("角色", () => {
     await page.goto("/roles/2/edit");
     await expect(page.getByLabel("名稱")).toHaveValue("viewer");
     await expect(
-      page.getByRole("checkbox", { name: "user.read" })
+      page.getByRole("checkbox", { name: "帳號 查看" })
     ).toBeChecked();
     await expect(
-      page.getByRole("checkbox", { name: "role.read" })
+      page.getByRole("checkbox", { name: "角色 查看" })
     ).not.toBeChecked();
 
-    await page.getByRole("checkbox", { name: "role", exact: true }).check();
+    await page.getByRole("checkbox", { name: "角色", exact: true }).check();
     await page.getByRole("button", { name: "更新" }).click();
     const patch = await waitForCall(calls, "PATCH", "/role/2");
     expect(patch.body).toEqual({ roleName: "viewer", permissionIds: [1, 3] });
@@ -130,7 +130,7 @@ test.describe("角色", () => {
     });
     const dialogs = handleDialogs(page);
     await page.goto("/roles/2/edit");
-    await page.getByRole("checkbox", { name: "user.read" }).check();
+    await page.getByRole("checkbox", { name: "帳號 查看" }).check();
     await page.getByRole("button", { name: "更新" }).click();
     await expect.poll(() => dialogs).toContain("名稱重複");
     await expect(page).toHaveURL(/\/roles\/2\/edit$/);

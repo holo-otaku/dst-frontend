@@ -81,7 +81,7 @@ export const Create = () => {
         <InputGroup label="名稱">
           <Input
             aria-label="名稱"
-            invalid={username === ""}
+            required
             onChange={(e) => setUsername(e.target.value)}
           />
         </InputGroup>
@@ -90,7 +90,7 @@ export const Create = () => {
         <InputGroup label="密碼">
           <Input
             aria-label="密碼"
-            invalid={password === ""}
+            required
             type="password"
             onChange={(e) => setPassword(e.target.value)}
           />
@@ -121,7 +121,10 @@ export const Create = () => {
         >
           新增
         </Button>
-        <Button variant="outline-warning" onClick={() => navigate("/accounts")}>
+        <Button
+          variant="outline-secondary"
+          onClick={() => navigate("/accounts")}
+        >
           取消
         </Button>
       </div>
