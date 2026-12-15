@@ -1,9 +1,7 @@
 import { useEffect } from "react";
-import { Stack } from "react-bootstrap";
 import useAxios from "axios-hooks";
 import { AccountResponse } from "./Interfaces";
 import Backdrop from "../Backdrop/Backdrop";
-import RingLoader from "react-spinners/RingLoader";
 import AccountTable from "./Table";
 import { usePaginate } from "../../hooks";
 import { Pagination } from "../Pagination";
@@ -96,10 +94,8 @@ export const Search = () => {
   };
 
   return (
-    <Stack>
-      <Backdrop show={pageLoading || updateLoading}>
-        <RingLoader color="#36d7b7" />
-      </Backdrop>
+    <div className="flex flex-col">
+      <Backdrop show={pageLoading || updateLoading} />
       {accountResponse && (
         <AccountTable
           accounts={accountResponse.data}
@@ -107,7 +103,7 @@ export const Search = () => {
           onEnableAccount={handleEnableAccount}
         />
       )}
-      <Stack direction="horizontal" className="justify-content-center">
+      <div>
         <Pagination
           {...{
             currentPage,
@@ -115,7 +111,7 @@ export const Search = () => {
             ...PaginateAction,
           }}
         />
-      </Stack>
-    </Stack>
+      </div>
+    </div>
   );
 };

@@ -1,6 +1,24 @@
+import { Table } from "../ui";
 import React from "react";
-import { Form } from "react-bootstrap";
 import { PermissionData } from "./Interfaces";
+
+// 權限 key 的顯示名稱；沒列到的照原 key 顯示
+const CATEGORY_LABELS: Record<string, string> = {
+  user: "帳號",
+  role: "角色",
+  series: "系列",
+  product: "產品",
+  archive: "封存",
+  "limit-field": "限制欄位",
+  log: "操作記錄",
+  export: "匯出",
+};
+const ACTION_LABELS: Record<string, string> = {
+  read: "查看",
+  create: "新增",
+  edit: "編輯",
+  delete: "刪除",
+};
 
 interface PermissionTableProps {
   permissions: PermissionData[];
@@ -59,7 +77,7 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
   };
 
   return (
-    <table className="table table-striped table-bordered">
+    <Table>
       <thead>
         <tr>
           <th style={{ width: "30%" }}>大功能</th>
@@ -70,34 +88,39 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
         {Object.keys(groupedPermissions).map((category) => (
           <tr key={category}>
             <td>
-              <Form.Check
-                type="checkbox"
-                label={category}
-                checked={groupedPermissions[category].every((permission) =>
-                  rolePermissionIds.includes(permission.id)
-                )}
-                onChange={() => handleSelectCategory(category)}
-              />
+              <label className="inline-flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  className="accent-primary h-4 w-4"
+                  checked={groupedPermissions[category].every((permission) =>
+                    rolePermissionIds.includes(permission.id)
+                  )}
+                  onChange={() => handleSelectCategory(category)}
+                />
+                {CATEGORY_LABELS[category] ?? category}
+              </label>
             </td>
             <td>
-              <div style={{ display: "flex", flexWrap: "wrap" }}>
+              <div className="flex flex-wrap gap-y-1">
                 {groupedPermissions[category].map((permission, subIndex) => (
                   <React.Fragment key={permission.id}>
                     {subIndex > 0 && (
-                      <div
-                        style={{
-                          borderRight: "1px solid #ccc",
-                          margin: "0 5px",
-                          height: "100%",
-                        }}
+                      <span
+                        aria-hidden
+                        className="mx-1.5 w-px self-stretch bg-gray-300 dark:bg-gray-600"
                       />
                     )}
-                    <Form.Check
-                      type="checkbox"
-                      label={permission.name.split(".")[1]}
-                      checked={rolePermissionIds.includes(permission.id)}
-                      onChange={() => handlePermissionChange(permission.id)}
-                    />
+                    <label className="inline-flex items-center gap-2">
+                      <input
+                        type="checkbox"
+                        className="accent-primary h-4 w-4"
+                        aria-label={`${CATEGORY_LABELS[category] ?? category} ${ACTION_LABELS[permission.name.split(".")[1]] ?? permission.name.split(".")[1]}`}
+                        checked={rolePermissionIds.includes(permission.id)}
+                        onChange={() => handlePermissionChange(permission.id)}
+                      />
+                      {ACTION_LABELS[permission.name.split(".")[1]] ??
+                        permission.name.split(".")[1]}
+                    </label>
                   </React.Fragment>
                 ))}
               </div>
@@ -105,7 +128,7 @@ const PermissionTable: React.FC<PermissionTableProps> = ({
           </tr>
         ))}
       </tbody>
-    </table>
+    </Table>
   );
 };
 

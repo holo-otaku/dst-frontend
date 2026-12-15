@@ -9,7 +9,7 @@ export default defineConfig({
   reporter: "html",
 
   use: {
-    baseURL: "http://localhost:5173",
+    baseURL: "http://localhost:5174",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
@@ -17,13 +17,16 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      // PW_CHANNEL=chrome 可改用本機已安裝的 Chrome（不用下載 Playwright 的 Chromium）
+      use: { ...devices["Desktop Chrome"], channel: process.env.PW_CHANNEL },
     },
   ],
 
   webServer: {
-    command: "yarn dev",
-    url: "http://localhost:5173",
-    reuseExistingServer: !process.env.CI,
+    // 測試專用 port + 假 API 路徑：所有 API 都由 e2e/helpers.ts 的 page.route 回應，不會打到真後端
+    command: "yarn vite --port 5174 --strictPort",
+    url: "http://localhost:5174",
+    env: { VITE_API_HOST: "/mock-api" },
+    reuseExistingServer: false,
   },
 });

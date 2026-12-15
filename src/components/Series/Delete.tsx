@@ -1,5 +1,5 @@
 import React from "react";
-import { Modal, Button } from "react-bootstrap";
+import { Button, Modal } from "../ui";
 
 interface ConfirmDeleteModalProps {
   show: boolean;
@@ -13,21 +13,22 @@ const Delete: React.FC<ConfirmDeleteModalProps> = ({
   onConfirm,
 }) => {
   return (
-    <Modal show={show} onHide={onHide}>
-      <Modal.Header closeButton>
-        <Modal.Title>確定刪除此系列?</Modal.Title>
-      </Modal.Header>
-      <Modal.Body>
-        <p>刪除後無法復原，請確認是否執行此動作</p>
-      </Modal.Body>
-      <Modal.Footer>
-        <Button variant="secondary" onClick={onHide}>
-          取消
-        </Button>
-        <Button variant="danger" onClick={onConfirm}>
-          確定
-        </Button>
-      </Modal.Footer>
+    <Modal
+      show={show}
+      onHide={onHide}
+      title="確定刪除此系列?"
+      footer={
+        <>
+          <Button variant="secondary" onClick={onHide}>
+            取消
+          </Button>
+          <Button variant="danger" onClick={onConfirm}>
+            確定
+          </Button>
+        </>
+      }
+    >
+      <p>刪除後無法復原，請確認是否執行此動作</p>
     </Modal>
   );
 };

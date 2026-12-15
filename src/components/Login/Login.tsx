@@ -1,10 +1,9 @@
-import { Container, Form, Button } from "react-bootstrap";
+import { Button, Input } from "../ui";
 import useAxios from "axios-hooks";
 import { useContext, useRef, useEffect } from "react";
 import { AuthContext } from "../../context";
 import { get } from "lodash";
 import Backdrop from "../Backdrop/Backdrop";
-import { DotLoader } from "react-spinners";
 import { useNavigate } from "react-router-dom";
 
 interface LoginResponse {
@@ -69,40 +68,50 @@ const Login = () => {
     }
   }, [isAuthenticated]);
 
-  useEffect(() => {
-    if (error) {
-      alert(`登入失敗: ${error.response?.data.msg}`);
-    }
-  }, [error]);
-
   const pageLoading = loading;
 
   return (
-    <Container
-      fluid
-      className="d-flex flex-column align-items-center justify-content-center"
-      style={{ minHeight: "100vh" }}
-    >
-      <h1>DST System</h1>
-      <Backdrop show={pageLoading}>
-        <DotLoader color="#36d7b7" />
-      </Backdrop>
-      <Form>
-        <Form.Group className="mb-3" controlId="formUsername">
-          <Form.Label>使用者名稱</Form.Label>
-          <Form.Control type="text" ref={usernameRef} />
-        </Form.Group>
-
-        <Form.Group className="mb-3" controlId="formPassword">
-          <Form.Label>密碼</Form.Label>
-          <Form.Control type="password" ref={passwordRef} />
-        </Form.Group>
-
-        <Button variant="primary" type="submit" onClick={handleLogin}>
-          登入
-        </Button>
-      </Form>
-    </Container>
+    <div className="-mt-(--app-navbar-height) flex min-h-screen flex-col items-center justify-center px-3">
+      <h1 className="mb-2 text-4xl font-medium">DST System</h1>
+      <Backdrop show={pageLoading} />
+      <form className="flex w-full max-w-xs flex-col gap-3">
+        {error && (
+          <p
+            role="alert"
+            className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-200"
+          >
+            登入失敗: {error.response?.data.msg ?? "請稍後再試"}
+          </p>
+        )}
+        <div>
+          <label htmlFor="formUsername" className="mb-2 block">
+            使用者名稱
+          </label>
+          <Input
+            id="formUsername"
+            type="text"
+            autoComplete="username"
+            ref={usernameRef}
+          />
+        </div>
+        <div>
+          <label htmlFor="formPassword" className="mb-2 block">
+            密碼
+          </label>
+          <Input
+            id="formPassword"
+            type="password"
+            autoComplete="current-password"
+            ref={passwordRef}
+          />
+        </div>
+        <div>
+          <Button type="submit" onClick={handleLogin}>
+            登入
+          </Button>
+        </div>
+      </form>
+    </div>
   );
 };
 

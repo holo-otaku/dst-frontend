@@ -29,3 +29,8 @@ dist-ssr
 
 # Opencode
 .opencode/
+
+# Playwright
+test-results/
+playwright-report/
+.impeccable/audit/

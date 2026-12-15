@@ -22,7 +22,7 @@ export const ColorModeProvider: React.FC<ColorModeProviderProps> = ({
   );
 
   const setHtmlThemeAttribute = (theme: string) => {
-    document.documentElement.setAttribute("data-bs-theme", theme);
+    document.documentElement.setAttribute("data-theme", theme);
   };
 
   useEffect(() => {

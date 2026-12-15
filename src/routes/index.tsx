@@ -21,7 +21,6 @@ import Role, {
   Create as RoleCreate,
   Edit as RoleEdit,
 } from "../components/Role";
-import { Container } from "react-bootstrap";
 import { Outlet, RouteObject, useNavigate } from "react-router-dom";
 import { useContext, useEffect } from "react";
 import { AuthContext } from "../context";
@@ -52,7 +51,9 @@ const Layout = () => {
     <>
       <MyNavbar />
       <MyBreadcrumb />
-      <Outlet />
+      <main>
+        <Outlet />
+      </main>
     </>
   );
 };
@@ -65,7 +66,7 @@ export default [
     children: [
       {
         path: "/",
-        element: <Container fluid>Home</Container>,
+        element: <div className="px-3">Home</div>,
         breadcrumb: "首頁",
       },
       {
@@ -76,8 +77,8 @@ export default [
           {
             path: "/series",
             element: <Management />,
-            breadcrumb: "管理",
-            handle: { crumb: "管理" },
+            breadcrumb: "查詢",
+            handle: { crumb: "查詢" },
           },
           {
             path: "/series/create",
@@ -99,7 +100,7 @@ export default [
           {
             path: "/products",
             element: <ProductSearch />,
-            handle: { crumb: "管理" },
+            handle: { crumb: "查詢" },
           },
           {
             path: "/products/create",
@@ -126,7 +127,7 @@ export default [
           {
             path: "/accounts",
             element: <AccountSearch />,
-            handle: { crumb: "管理" },
+            handle: { crumb: "查詢" },
           },
           {
             path: "/accounts/create",
@@ -148,7 +149,7 @@ export default [
           {
             path: "/roles",
             element: <RoleSearch />,
-            handle: { crumb: "管理" },
+            handle: { crumb: "查詢" },
           },
           {
             path: "/roles/create",
@@ -165,11 +166,11 @@ export default [
       {
         path: "/activity-log",
         element: <ActivityLog />,
-        handle: { crumb: "活動紀錄" },
+        handle: { crumb: "操作記錄" },
       },
       {
         path: "*",
-        element: <Container fluid>404</Container>,
+        element: <div className="px-3">404</div>,
         handle: { crumb: "404" },
       },
     ],

@@ -1,4 +1,4 @@
-import { Table, Button } from "react-bootstrap";
+import { Button, Table } from "../ui";
 import { SeriesData } from "./Interfaces";
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
@@ -36,7 +36,7 @@ export const SeriesTable = ({ data, handleDelete }: SeriesTableProps) => {
   return (
     <div>
       <div>
-        <Table striped bordered>
+        <Table>
           <thead>
             <tr>
               <th>名稱</th>
@@ -57,26 +57,22 @@ export const SeriesTable = ({ data, handleDelete }: SeriesTableProps) => {
                   <td>{moment(series.createdAt).format("YYYY-MM-DD")}</td>
                   <td>
                     <Button
-                      {...{
-                        variant: deletable ? "danger" : "secondary",
-                        disabled: !deletable,
-                      }}
-                      className="mx-1"
-                      size="sm"
-                      onClick={() => handleShowDeleteModal(series.id)} // 顯示確認刪除模態對話框
-                    >
-                      刪除
-                    </Button>
-                    <Button
-                      {...{
-                        variant: editable ? "primary" : "secondary",
-                        disabled: !editable,
-                      }}
+                      variant={editable ? "primary" : "secondary"}
+                      disabled={!editable}
                       className="mx-1"
                       size="sm"
                       onClick={() => navigate(`${series.id}/edit`)}
                     >
                       編輯
+                    </Button>
+                    <Button
+                      variant={deletable ? "outline-danger" : "secondary"}
+                      disabled={!deletable}
+                      className="mx-1"
+                      size="sm"
+                      onClick={() => handleShowDeleteModal(series.id)} // 顯示確認刪除模態對話框
+                    >
+                      刪除
                     </Button>
                   </td>
                 </tr>

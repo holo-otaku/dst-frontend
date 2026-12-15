@@ -1,5 +1,5 @@
 import { get } from "lodash";
-import { InputGroup, Form } from "react-bootstrap";
+import { Select, InputGroup } from "../../ui";
 import { IFilterProps } from "./types";
 
 export const BooleanFilter = ({
@@ -14,15 +14,15 @@ export const BooleanFilter = ({
   };
 
   return (
-    <InputGroup>
-      <InputGroup.Text>{title}</InputGroup.Text>
-      <Form.Select
+    <InputGroup label={title}>
+      <Select
+        aria-label={title}
         value={value ? "true" : "false"}
         onChange={handleValueChange}
       >
         <option value="true">是</option>
         <option value="false">否</option>
-      </Form.Select>
+      </Select>
     </InputGroup>
   );
 };
